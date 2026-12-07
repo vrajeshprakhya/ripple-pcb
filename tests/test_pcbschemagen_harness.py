@@ -63,6 +63,11 @@ class TestUpstreamBody(unittest.TestCase):
         self.assertEqual(out["provider"], {"order": ["GMICloud", "PrimeIntellect"], "allow_fallbacks": True})
         self.assertEqual(out["usage"], {"include": True})
 
+    def test_no_fallbacks_is_passed_through(self):
+        out = proxy.build_upstream_body({"model": "m", "messages": []}, model="g", openrouter=True,
+                                        providers=["OpenInference"], fallbacks=False)
+        self.assertEqual(out["provider"], {"order": ["OpenInference"], "allow_fallbacks": False})
+
     def test_non_openrouter_gets_no_routing_fields(self):
         out = proxy.build_upstream_body({"model": "m", "messages": []}, model="ripple-lora", openrouter=False,
                                         providers=None)

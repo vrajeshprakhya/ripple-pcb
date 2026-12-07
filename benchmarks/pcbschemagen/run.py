@@ -106,6 +106,7 @@ def main(argv=None) -> int:
     ap.add_argument("--key-env", default="OPENROUTER_API_KEY")
     ap.add_argument("--provider", action="append", help="OpenRouter provider order (default GMICloud, PrimeIntellect)")
     ap.add_argument("--any-provider", action="store_true")
+    ap.add_argument("--no-fallbacks", action="store_true", help="only the listed providers may serve")
     ap.add_argument("--task-range")
     ap.add_argument("--task-ids")
     ap.add_argument("--trials", type=int, default=15, help="paper: 15")
@@ -149,7 +150,7 @@ def main(argv=None) -> int:
                           else (a.provider or ["GMICloud", "PrimeIntellect"])),
             "pcbschemagen_commit": commit, "runner_args": runner_args,
             "temperature": a.temperature if a.temperature is not None else "runner default (0.5)",
-            "budget_usd": a.budget_usd, "started": stamp, "verifier_hashes": before}
+            "provider_fallbacks": not a.no_fallbacks, "budget_usd": a.budget_usd, "started": stamp, "verifier_hashes": before}
     (run_dir / "meta.json").write_text(json.dumps(meta, indent=2))
 
     relay_log = run_dir / "relay_calls.jsonl"
@@ -160,6 +161,8 @@ def main(argv=None) -> int:
         relay_cmd += ["--provider", p]
     if a.any_provider:
         relay_cmd.append("--any-provider")
+    if a.no_fallbacks:
+        relay_cmd.append("--no-fallbacks")
     relay = subprocess.Popen(relay_cmd, stdout=subprocess.PIPE, text=True)
     try:
         ready = relay.stdout.readline()

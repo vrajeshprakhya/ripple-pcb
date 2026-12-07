@@ -36,7 +36,8 @@ PROVIDER_ORDER = ["GMICloud", "PrimeIntellect"]
 RETRYABLE = {408, 409, 425, 429, 500, 502, 503, 504, 520, 522, 524, 529}
 
 
-def build_upstream_body(body: dict, *, model: str, openrouter: bool, providers: list[str] | None) -> dict:
+def build_upstream_body(body: dict, *, model: str, openrouter: bool, providers: list[str] | None,
+                        fallbacks: bool = True) -> dict:
     """Return the body to send upstream: same decoding settings, model and routing fixed by us."""
     out = dict(body)
     out["model"] = model
@@ -44,7 +45,7 @@ def build_upstream_body(body: dict, *, model: str, openrouter: bool, providers: 
     if openrouter:
         out["usage"] = {"include": True}
         if providers:
-            out["provider"] = {"order": list(providers), "allow_fallbacks": True}
+            out["provider"] = {"order": list(providers), "allow_fallbacks": fallbacks}
         else:
             out.pop("provider", None)
     return out
@@ -74,7 +75,8 @@ def call_record(status: int, resp: dict | None, latency: float, attempts: int, e
 
 class Relay:
     def __init__(self, *, base_url: str, key: str, model: str, openrouter: bool, providers: list[str] | None,
-                 log_path: str, budget_usd: float, timeout: float = 600.0, retries: int = 6):
+                 log_path: str, budget_usd: float, timeout: float = 600.0, retries: int = 6,
+                 fallbacks: bool = True):
         self.base_url = base_url.rstrip("/")
         self.key = key
         self.model = model
@@ -84,6 +86,7 @@ class Relay:
         self.budget_usd = budget_usd
         self.timeout = timeout
         self.retries = retries
+        self.fallbacks = fallbacks
         self.spent = 0.0
         self.lock = threading.Lock()
 
@@ -101,7 +104,7 @@ class Relay:
 
     def forward(self, body: dict) -> tuple[int, bytes]:
         data = json.dumps(build_upstream_body(body, model=self.model, openrouter=self.openrouter,
-                                              providers=self.providers)).encode()
+                                              providers=self.providers, fallbacks=self.fallbacks)).encode()
         t0 = time.monotonic()
         last_err, status = "", 502
         for attempt in range(1, self.retries + 1):
@@ -189,6 +192,8 @@ def main(argv=None) -> int:
     ap.add_argument("--key-env", default="OPENROUTER_API_KEY")
     ap.add_argument("--provider", action="append", help="OpenRouter provider order (repeatable)")
     ap.add_argument("--any-provider", action="store_true", help="let OpenRouter route freely")
+    ap.add_argument("--no-fallbacks", action="store_true",
+                    help="serve only from the listed providers (fail and retry rather than fall back)")
     ap.add_argument("--budget-usd", type=float, default=5.0, help="refuse calls after this spend (0 = no cap)")
     a = ap.parse_args(argv)
 
@@ -196,7 +201,7 @@ def main(argv=None) -> int:
     providers = None if a.any_provider else (a.provider or PROVIDER_ORDER)
     relay = Relay(base_url=a.base_url, key=read_key(a.key_file, a.key_env), model=a.model,
                   openrouter=openrouter, providers=providers if openrouter else None,
-                  log_path=a.log, budget_usd=a.budget_usd)
+                  log_path=a.log, budget_usd=a.budget_usd, fallbacks=not a.no_fallbacks)
     if os.path.exists(a.socket):
         os.unlink(a.socket)
     srv = UnixHTTPServer(a.socket, make_handler(relay))
