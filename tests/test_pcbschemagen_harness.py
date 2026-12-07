@@ -51,6 +51,27 @@ class TestScoring(unittest.TestCase):
         self.assertEqual(table["All"]["tasks"], 3)
 
 
+class TestResumeChain(unittest.TestCase):
+    def _run(self, root, name, rows, resumes=None):
+        d = pathlib.Path(root) / name
+        (d / "ws" / "task" / "feedback_runs" / "x").mkdir(parents=True)
+        (d / "meta.json").write_text(json.dumps({"resumes": str(d.parent / resumes) if resumes else None}))
+        with open(d / "ws" / "task" / "feedback_runs" / "x" / "summary.csv", "w") as f:
+            f.write("task,status\n" + "".join(f"{t},{s}\n" for t, s in rows))
+        return d
+
+    def test_later_run_replaces_its_tasks_and_keeps_the_rest(self):
+        with tempfile.TemporaryDirectory() as root:
+            self._run(root, "a", [(1, "PASS"), (1, "PASS"), (2, "PASS"), (2, "MISSING")])
+            b = self._run(root, "b", [(2, "FAIL"), (2, "FAIL")], resumes="a")
+            chain = summarize.run_chain(b)
+            self.assertEqual([d.name for d in chain], ["a", "b"])
+            t = summarize.merged_tasks(chain)
+            self.assertEqual((t[1]["n"], t[1]["c"]), (2, 2))   # untouched task kept from run a
+            self.assertEqual((t[2]["n"], t[2]["c"]), (2, 0))   # task 2 comes only from run b
+            self.assertNotIn("MISSING", t[2]["status"])
+
+
 class TestUpstreamBody(unittest.TestCase):
     def test_decoding_kept_model_and_routing_fixed(self):
         body = {"model": "something-else", "messages": [{"role": "user", "content": "x"}],

@@ -73,8 +73,12 @@ def tier_table(tasks: dict[int, dict], tiers: dict[str, str]) -> dict[str, dict]
     return table
 
 
-def relay_audit(path: pathlib.Path) -> dict:
-    calls = [json.loads(l) for l in path.read_text().splitlines() if l.strip()] if path.exists() else []
+def relay_audit(chain: list[pathlib.Path]) -> dict:
+    calls = []
+    for d in chain:  # every call of every run in the chain, including those of discarded partial tasks
+        path = d / "relay_calls.jsonl"
+        if path.exists():
+            calls += [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
     ok = [c for c in calls if c.get("status") == 200]
     return {
         "calls": len(calls),
@@ -91,27 +95,76 @@ def relay_audit(path: pathlib.Path) -> dict:
     }
 
 
+def expected_tasks(spec: str, benchmark_tsv: pathlib.Path) -> list[int]:
+    """Task ids a run selected (--task-range or --task-ids), restricted to the suite, as the runner does."""
+    with open(benchmark_tsv, newline="") as f:
+        available = {int(r["Id"]) for r in csv.DictReader(f, delimiter="\t") if (r.get("Id") or "").strip().isdigit()}
+    if "," in spec or spec.strip().isdigit():
+        wanted = {int(x) for x in spec.split(",") if x.strip()}
+    else:
+        lo, hi = sorted(int(x) for x in spec.replace(":", "-").split("-", 1))
+        wanted = set(range(lo, hi + 1))
+    return sorted(wanted & available)
+
+
 def find_summary(run_dir: pathlib.Path) -> pathlib.Path | None:
     hits = sorted((run_dir / "ws" / "task" / "feedback_runs").glob("*/summary.csv"))
     return hits[-1] if hits else None
 
 
+def run_chain(run_dir: pathlib.Path) -> list[pathlib.Path]:
+    """The run and the runs it resumes (run.py --resume), oldest first."""
+    chain, seen = [], set()
+    d: pathlib.Path | None = pathlib.Path(run_dir).resolve()
+    while d is not None and d not in seen:
+        seen.add(d)
+        chain.append(d)
+        prev = json.loads((d / "meta.json").read_text()).get("resumes")
+        d = pathlib.Path(prev) if prev else None
+    return chain[::-1]
+
+
+def merged_rows(chain: list[pathlib.Path]) -> list[dict]:
+    """summary.csv rows across a resume chain; a later run's rows replace an earlier run's for its tasks."""
+    by_task: dict[str, list[dict]] = {}
+    for d in chain:
+        csv_path = find_summary(d)
+        rows = list(csv.DictReader(open(csv_path))) if csv_path else []
+        fresh: dict[str, list[dict]] = collections.defaultdict(list)
+        for r in rows:
+            fresh[r["task"]].append(r)
+        by_task.update(fresh)
+    return [r for rows in by_task.values() for r in rows]
+
+
+def merged_tasks(chain: list[pathlib.Path]) -> dict[int, dict]:
+    return per_task(merged_rows(chain))
+
+
 def summarize(run_dir: pathlib.Path) -> dict:
-    meta = json.loads((run_dir / "meta.json").read_text())
+    chain = run_chain(run_dir)
+    meta = json.loads((chain[-1] / "meta.json").read_text())
     src = pathlib.Path(meta.get("src_dir") or HERE / ".work" / "src")
     tiers = json.loads((src / TIER_FILES[meta["suite"]]).read_text())["tiers"]
-    summary_csv = find_summary(run_dir)
-    rows = list(csv.DictReader(open(summary_csv))) if summary_csv else []
-    tasks = per_task(rows)
+    summary_csv = find_summary(chain[-1])
+    tasks = merged_tasks(chain)
     statuses = collections.Counter(s for d in tasks.values() for s in d["status"].elements())
-    audit = relay_audit(run_dir / "relay_calls.jsonl")
+    audit = relay_audit(chain)
     problems = []
     if audit["failed"]:
         problems.append(f"{audit['failed']} relay calls got no answer; affected trials are scored as failures")
     if set(statuses) - {"PASS", "FAIL"}:
         problems.append(f"trials not completed by the runner: {dict((k, v) for k, v in statuses.items() if k not in ('PASS', 'FAIL'))}")
-    if meta.get("verifier_files_changed"):
-        problems.append(f"verifier files changed during run: {meta['verifier_files_changed']}")
+    changed = sorted({f for d in chain for f in json.loads((d / "meta.json").read_text()).get("verifier_files_changed") or []})
+    if changed:
+        problems.append(f"verifier files changed during run: {changed}")
+    first = json.loads((chain[0] / "meta.json").read_text())["runner_args"]
+    want = int(first[first.index("--trials") + 1])
+    expected = expected_tasks(first[1], chain[0] / "ws" / "benchmark.tsv")
+    short = sorted(t for t in expected if tasks.get(t, {"n": 0})["n"] < want)
+    if short:
+        problems.append(f"{len(short)} of {len(expected)} tasks have fewer than {want} finished trials "
+                        f"(run.py --resume {chain[-1]} to finish them): {short}")
     wanted = meta.get("providers")
     if wanted:
         stray = {p: n for p, n in audit["providers"].items() if p not in wanted}
@@ -122,7 +175,7 @@ def summarize(run_dir: pathlib.Path) -> dict:
         problems.append(f"{audit['finish_length']} answers hit max_tokens (benchmark sets 8192)")
     return {"label": meta["label"], "suite": meta["suite"], "upstream_model": meta["upstream_model"],
             "pcbschemagen_commit": meta.get("pcbschemagen_commit"), "temperature": meta.get("temperature"),
-            "summary_csv": str(summary_csv) if summary_csv else None,
+            "summary_csv": str(summary_csv) if summary_csv else None, "runs": [str(d) for d in chain],
             "tiers": tier_table(tasks, tiers), "trial_status": dict(statuses), "relay": audit,
             "infra_clean": not problems, "problems": problems,
             "per_task": {t: {"n": d["n"], "c": d["c"], "tier": tiers.get(str(t))} for t, d in sorted(tasks.items())}}

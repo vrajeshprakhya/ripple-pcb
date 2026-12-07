@@ -19,6 +19,7 @@ recorded rather than chosen.
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import hashlib
 import json
@@ -31,6 +32,7 @@ import tempfile
 import time
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 WORK = pathlib.Path(os.environ.get("PCBSG_WORK", HERE / ".work"))
 PORT = 18080
 SUITE_DEFAULT_RANGE = {"pcbbench": "1-65", "ose": "101-265"}
@@ -96,6 +98,22 @@ def bwrap_cmd(*, run_dir: pathlib.Path, venv: pathlib.Path, harness: pathlib.Pat
     return cmd + inner
 
 
+def resume_tasks(a, ws: pathlib.Path) -> list[int]:
+    """Tasks of the earlier run (chain) that do not yet have a.trials finished trials."""
+    import summarize
+    old = json.loads((a.resume / "meta.json").read_text())
+    mismatch = {k: (old.get(k), v) for k, v in
+                {"label": a.label, "suite": a.suite, "upstream_model": a.model, "base_url": a.base_url}.items()
+                if old.get(k) != v}
+    ra = old["runner_args"]
+    if int(ra[ra.index("--trials") + 1]) != a.trials:
+        mismatch["trials"] = (ra[ra.index("--trials") + 1], a.trials)
+    if mismatch:
+        sys.exit(f"--resume must repeat the original arm's settings; differs: {mismatch}")
+    done = {t: d for t, d in summarize.merged_tasks(summarize.run_chain(a.resume)).items() if d["n"] >= a.trials}
+    return [t for t in summarize.expected_tasks(ra[1], ws / "benchmark.tsv") if t not in done]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--suite", choices=sorted(SUITE_DEFAULT_RANGE), required=True)
@@ -117,6 +135,9 @@ def main(argv=None) -> int:
     ap.add_argument("--cpu-seconds", type=int, default=1800, help="CPU-time limit per process")
     ap.add_argument("--mem-gb", type=int, default=4, help="address-space limit per process")
     ap.add_argument("--timeout-hours", type=float, default=24)
+    ap.add_argument("--resume", type=pathlib.Path,
+                    help="earlier run dir of the same arm: rerun only its tasks with fewer than --trials "
+                         "finished trials; summarize.py then merges the chain")
     a = ap.parse_args(argv)
 
     venv = WORK / "venv"
@@ -125,6 +146,14 @@ def main(argv=None) -> int:
         sys.exit("run benchmarks/pcbschemagen/setup.sh first")
     if shutil.which("bwrap") is None or shutil.which("prlimit") is None:
         sys.exit("bwrap and prlimit are required for isolation")
+
+    if a.resume:
+        todo = resume_tasks(a, ws_src)
+        if not todo:
+            print(f"nothing to resume: every task in {a.resume} has {a.trials} finished trials")
+            return subprocess.call([sys.executable, "-I", str(HERE / "summarize.py"), str(a.resume)])
+        a.task_ids, a.task_range = ",".join(map(str, todo)), None
+        print(f"resuming {a.resume.name}: rerunning {len(todo)} unfinished tasks from scratch: {a.task_ids}", flush=True)
 
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     run_dir = WORK / "runs" / f"{a.label}_{a.suite}_{stamp}"
@@ -150,7 +179,8 @@ def main(argv=None) -> int:
                           else (a.provider or ["GMICloud", "PrimeIntellect"])),
             "pcbschemagen_commit": commit, "runner_args": runner_args,
             "temperature": a.temperature if a.temperature is not None else "runner default (0.5)",
-            "provider_fallbacks": not a.no_fallbacks, "budget_usd": a.budget_usd, "started": stamp, "verifier_hashes": before}
+            "provider_fallbacks": not a.no_fallbacks, "budget_usd": a.budget_usd, "started": stamp, "verifier_hashes": before,
+            "resumes": str(a.resume.resolve()) if a.resume else None}
     (run_dir / "meta.json").write_text(json.dumps(meta, indent=2))
 
     relay_log = run_dir / "relay_calls.jsonl"

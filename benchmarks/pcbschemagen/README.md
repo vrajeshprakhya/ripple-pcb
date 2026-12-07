@@ -60,6 +60,60 @@ Each run writes `.work/runs/<label>_<suite>_<utc>/` with:
 | `ws/task/feedback_runs/*/full/p<id>/trial_<n>/` | per-trial stats and every generated SKiDL file |
 | `scores.md`, `scores.json` | Pass@1 and Pass@5 per tier with task-level bootstrap 95% intervals, and the audit |
 
+### Stopping and resuming
+
+A run can be stopped at any time (Ctrl-C, or the machine sleeping). To finish it, repeat the original
+command with `--resume <run dir>`. Only tasks with fewer than `--trials` finished trials are rerun,
+each from scratch, into a new run dir that points back at the old one; `summarize.py` follows the
+chain and takes each task from the latest run that has it. The relay audit covers every call in the
+chain. `--resume` refuses if label, suite, model, endpoint or trial count differ from the original.
+
+The machine must stay awake while a run is going: a sleep kills in-flight connections, and a Modal
+container mid-request keeps billing.
+
+### Pending runs (2026-12-07)
+
+Gemma-4-31B reproduction gate: 47 of 62 tasks done ($1.32), 15 hard-tier tasks left.
+
+```bash
+python3 benchmarks/pcbschemagen/run.py --suite pcbbench --label gemma4-31b-bf16-full \
+    --model google/gemma-4-31b-it --provider OpenInference --no-fallbacks --trials 15 \
+    --parallel-threads 6 --budget-usd 10 --timeout-hours 12 \
+    --resume benchmarks/pcbschemagen/.work/runs/gemma4-31b-bf16-full_pcbbench_20261207T073251Z
+```
+
+Frozen Ripple 65B, bf16 on Modal (plain endpoint, no speculative decoding): nothing finished, start
+fresh. Roughly 4 to 5 hours at 16 parallel requests (one container; this machine has 7.7 GB of RAM,
+so 32 risks running out of memory). The app was stopped to end billing; redeploy first.
+
+```bash
+(cd ~/ripple_lora && .venv/bin/modal deploy ripple_serve.py)
+python3 benchmarks/pcbschemagen/run.py --suite pcbbench --label ripple65b-bf16-frozen \
+    --model ripple-base \
+    --base-url https://vrajeshprakhya--ripple-serve-serve-base-h200.us-east.modal.run/v1 \
+    --key-file ~/.ripple_modal_key --key-env RIPPLE_MODAL_KEY_UNSET \
+    --trials 15 --parallel-threads 16 --budget-usd 0 --timeout-hours 14
+(cd ~/ripple_lora && .venv/bin/modal app stop ripple-serve --yes)   # afterwards
+```
+
+The first call waits for a cold start (about 2.5 minutes observed). The runner gives up on a call
+after about 30 minutes, so a slower cold start would score as model failures: warm the endpoint
+first with one request to `/v1/models`.
+
+### Ripple findings so far
+
+- Smoke on Modal bf16 (tasks 1, 5, 17, one trial each): 1 and 5 passed first time; 17 (hard) failed
+  all four attempts without writing any code, each spending the whole 8,192-token output limit on
+  hidden reasoning. The limit is the benchmark's own and applies to every model, so the frozen
+  baseline keeps it; a separately labelled diagnostic arm with a higher limit would show how many
+  hard-task failures are truncation rather than wrong designs.
+- Plain Modal endpoint decodes at about 36 tokens/s per request (2x H200, fa3, no speculation).
+- DFlash2 speculative decoding (`serve_base_dflash_h200` in `~/ripple_lora/ripple_serve.py`, draft
+  pinned at `35609b3`) runs about 2.85x faster per request (2.2 to 3.8x over six prompts). Each
+  endpoint is deterministic against itself at temperature 0 (6 of 6), but plain and DFlash2 agreed
+  on only 3 of 6: a different numerical path, not noise. The frozen baseline therefore uses the
+  plain endpoint; DFlash2 suits runs where speed matters more, labelled as such.
+
 ## How it is isolated
 
 Their runner executes the model's Python (SKiDL) with a plain `subprocess.run`, no timeout, and the
