@@ -69,7 +69,10 @@ chain and takes each task from the latest run that has it. The relay audit cover
 chain. `--resume` refuses if label, suite, model, endpoint or trial count differ from the original.
 
 The machine must stay awake while a run is going: a sleep kills in-flight connections, and a Modal
-container mid-request keeps billing.
+container mid-request keeps billing. For long runs, use an always-on machine:
+[remote/README.md](remote/README.md) sets one up (`remote/bootstrap.sh`) and runs the pending arms
+unattended (`remote/run_pending.sh`). `check_grader.py` confirms a new machine's verifier scores the
+fixtures as the reference machine did.
 
 ### Pending runs (2026-12-07)
 
