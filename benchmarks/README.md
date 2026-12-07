@@ -28,6 +28,10 @@ If full access is granted, match official single-pass settings (reported tempera
 
 https://pcbbench.org/ — distinct from PCBSchemaGen PCBBench. Assess native KiCad tasks and official availability before integration.
 
+## Published results
+
+Reference scores from other models, with each benchmark's protocol: [published_results.md](published_results.md).
+
 ## Common evaluation rules
 
 Pin benchmark versions and record model revision, tool access, inference budget, sampling settings, seeds, and task-level outcomes. Keep official test cases and reference answers outside training and development. Use independent family-disjoint development tasks. Compare frozen baseline, tools-only, SFT, RL-only, and SFT+RL with matched budgets. Separate standalone model and agent-assisted results. Report failures, official single-pass metrics, and task-level bootstrap confidence intervals where sample size permits. Measure actual token costs before scaling.
