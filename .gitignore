@@ -5,3 +5,6 @@ __pycache__/
 checkpoints/
 outputs/
 .env
+
+# PCBSchemaGen harness: fetched third-party code, venv, run outputs
+benchmarks/pcbschemagen/.work/

@@ -8,6 +8,8 @@
 - PCBBench (62 reported tasks): first quantitative baseline.
 - Open-Schematics-Eval (165 reported tasks): generalization evaluation; audit overlap with PCBBench and training data.
 
+Harness: [pcbschemagen/](pcbschemagen/README.md) runs the paper's own refinement loop and verifier at a pinned commit, sandboxed, with call-level cost and provider logging. Acceptance gate: reproduce Gemma-4-31B on PCBBench before reporting Ripple.
+
 Before running: verify dataset completeness, licenses, pinned revisions, official grader availability, task format and inference rules. Reproduce reference grading before measuring Ripple. Counts are reported, not independently validated here.
 
 ## P1: board-level HWE-Bench
@@ -36,4 +38,4 @@ Reference scores from other models, with each benchmark's protocol: [published_r
 
 Pin benchmark versions and record model revision, tool access, inference budget, sampling settings, seeds, and task-level outcomes. Keep official test cases and reference answers outside training and development. Use independent family-disjoint development tasks. Compare frozen baseline, tools-only, SFT, RL-only, and SFT+RL with matched budgets. Separate standalone model and agent-assisted results. Report failures, official single-pass metrics, and task-level bootstrap confidence intervals where sample size permits. Measure actual token costs before scaling.
 
-Adapters are not implemented in this roadmap update.
+Only the PCBSchemaGen harness is implemented so far; the other adapters are not.

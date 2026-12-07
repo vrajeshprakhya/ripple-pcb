@@ -1,0 +1,124 @@
+# PCBSchemaGen baseline harness
+
+Runs PCBSchemaGen's own refinement loop and verifier (arXiv:2602.00510v2) on a model of ours, so
+results are comparable with the paper's Table 3 (see [published_results.md](../published_results.md)).
+Their code is not copied here: it is PolyForm Noncommercial 1.0.0, so `setup.sh` fetches it at a
+pinned commit into `.work/` (git-ignored). The benchmark data and KG are MIT.
+
+## Setup
+
+Needs `git`, `uv`, `bwrap` (bubblewrap), `prlimit`, and KiCad symbol libraries in
+`/usr/share/kicad/symbols` (checked with KiCad 10.0.8; the paper used KiCad 9).
+
+```bash
+benchmarks/pcbschemagen/setup.sh
+python3 -m unittest discover -s tests
+```
+
+`setup.sh` clones `HZou9/PCBSchemaGen_v2` at `a4bf0b6` (tag v3 plus a README-only change), builds a
+Python 3.12 venv from their `requirements.txt` (`skidl==2.2.0`), and makes one workspace per suite.
+
+## Running
+
+```bash
+python3 benchmarks/pcbschemagen/run.py --suite pcbbench --label ripple65b-frozen \
+    --model ricursiveai/ripple-65b-preview --budget-usd 5
+```
+
+Defaults follow the paper: all tasks of the suite, n=15 trials per task, T=4 calls per trial
+(`--num-of-retry 3`), Thompson-sampling scheduler, UCA context, v2 verifier, full feedback. Base
+temperature is the runner's default, 0.5; the paper does not state it, so it is recorded, not chosen.
+Use `--task-ids` or `--task-range`, and `--trials`, for small runs. `--suite ose` runs
+Open-Schematics-Eval (tasks 101-265).
+
+Any OpenAI-compatible endpoint works. The frozen Ripple baseline uses our Modal deployment
+(`~/ripple_lora/ripple_serve.py`: SGLang, bf16 weights and KV cache, 2x H200, 32k context, scales to
+zero after 5 idle minutes), because OpenRouter's only current Ripple provider does not disclose its
+quantization:
+
+```bash
+(cd ~/ripple_lora && .venv/bin/modal deploy ripple_serve.py)   # bills only while containers are up
+python3 benchmarks/pcbschemagen/run.py --suite pcbbench --label ripple65b-frozen-bf16 \
+    --model ripple-base \
+    --base-url https://vrajeshprakhya--ripple-serve-serve-base-h200.us-east.modal.run/v1 \
+    --key-file ~/.ripple_modal_key --key-env RIPPLE_MODAL_KEY_UNSET --budget-usd 0
+```
+
+`--key-env` names an environment variable that is read before the key file; point it at an unset
+name so an exported `OPENROUTER_API_KEY` is never sent to Modal. Modal calls report no cost, so the
+relay's budget cap does not apply (`--budget-usd 0`); GPU time is the cost, and the first call waits
+for a cold start of up to 40 minutes.
+
+Each run writes `.work/runs/<label>_<suite>_<utc>/` with:
+
+| File | Contents |
+|---|---|
+| `meta.json` | model, endpoint, provider order, pinned commit, runner arguments, verifier file hashes |
+| `relay_calls.jsonl` | every model call: status, provider, tokens, reasoning tokens, exact cost, finish reason |
+| `runner.log` | the runner's output |
+| `ws/task/feedback_runs/*/summary.csv` | one row per trial, from their runner |
+| `ws/task/feedback_runs/*/full/p<id>/trial_<n>/` | per-trial stats and every generated SKiDL file |
+| `scores.md`, `scores.json` | Pass@1 and Pass@5 per tier with task-level bootstrap 95% intervals, and the audit |
+
+## How it is isolated
+
+Their runner executes the model's Python (SKiDL) with a plain `subprocess.run`, no timeout, and the
+full environment, API key included. Here:
+
+- `proxy.py` (the relay) holds the key and is the only way out. It accepts
+  `/v1/chat/completions` only, forces the configured model, leaves decoding settings alone, pins
+  OpenRouter providers and asks for exact cost (both from ripple-agent), retries transient upstream
+  errors, logs every call, and refuses calls past `--budget-usd`.
+- The runner runs under `bwrap` with its own network namespace (loopback only, bridged to the relay's
+  Unix socket by `sandbox_entry.py`), the home directory replaced by an empty tmpfs, a cleared
+  environment holding a placeholder key, and per-process CPU, memory and file-size limits via
+  `prlimit`.
+- Each run gets a fresh copy of the workspace, and the verifier and runner files are hashed before
+  and after; a change is reported.
+
+Limits: model code can still write inside the run directory, including the per-trial workspaces
+(hard-linked copies the hash check does not cover), and can call the relay. It cannot reach the
+network or read the key. This is not a VM.
+
+## Reading the results
+
+`scores.md` ends with an audit, and a run is reportable only if it says "Infrastructure clean". It
+flags:
+
+- relay calls that never got an answer: their runner turns an API error into an empty answer, which
+  would be scored as a model failure;
+- trials the runner did not complete;
+- answers cut off at the benchmark's `max_tokens=8192` (Ripple reasons in hidden tokens);
+- calls OpenRouter served from a provider outside the requested order;
+- verifier files that changed during the run.
+
+## Acceptance gate
+
+Before any Ripple number is reported, reproduce a published row with this harness. Gemma-4-31B on
+PCBBench (paper: Pass@1 81.3, Pass@5 93.4 at n=15) is the reference: it is open-weight, on OpenRouter,
+and the paper's runner was built around it. A result outside the bootstrap interval means the
+harness, endpoint or settings differ from the paper's, and must be explained first.
+
+## Findings so far
+
+- **The verifier does not check what a simple passive circuit does.** On PCBBench task 1 (60 V to
+  3.3 V divider) it gives 1.0 to a correct divider, to one with the top resistor shorted, and to one
+  with the output tied to ground (fixtures in `fixtures/`). It does catch syntax errors (0.1) and
+  unknown parts (0.3). This is the published grader's behaviour, reproduced faithfully; it means easy
+  passive tasks can pass without a working circuit.
+- **OpenRouter currently serves Ripple 65B only through Together** (quantization not disclosed,
+  131k context), checked 2026-12-07. GMICloud and PrimeIntellect are not listed, so the requested
+  order falls back. The audit flags this. A reportable frozen baseline should use a known-precision
+  endpoint, e.g. our bf16 Modal deployment.
+- Smoke run (2026-12-07, tasks 1 and 5, one trial each, Together): both passed on the first attempt,
+  4 calls, $0.0054, 450 to 1,700 hidden reasoning tokens per call, none cut off. Two tasks, one
+  trial: a wiring check, not a score.
+
+- Gemma-4-31B pilot (2026-12-07, tasks 2, 24, 30 / 9, 38, 57 / 17, 21, 51, three trials each,
+  OpenRouter default routing): Pass@1 Easy 100, Medium 88.9, Hard 44.4, against the paper's 98.0,
+  91.9, 47.1. 83 calls, none failed, $0.062 ($0.0023 per trial). Calls went to ten providers
+  quoting fp4 to bf16, so the full reproduction pins one bf16 provider. Three tasks per tier: a
+  sanity check, not the acceptance gate.
+
+Do not train on PCBBench or Open-Schematics-Eval tasks, their reference boards, generated designs
+from these runs, or the fixtures here.
