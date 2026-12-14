@@ -103,11 +103,22 @@ near the ceiling, a task-level bootstrap gives a very narrow interval.
   are a lower bound: at most 10 more passes, which is at most +1.1 points on All Pass@1.
 - Hardest tasks: 49, 55 and 62 passed 0 of 15; 18, 19, 20 and 21 passed at most 4 of 15.
 
-### Pending: frozen Ripple 65B
+### Pending: frozen Ripple 65B (first run void)
 
-bf16 on Modal (plain endpoint, no speculative decoding). Running since 2026-12-14 02:44 UTC in the
-Mac Studio VM (`remote/run_pending.sh`, which stops the Modal app when it ends). The command, for a
-rerun elsewhere (16 parallel requests suits a 7.7 GB machine; 32 risks running out of memory):
+bf16 on Modal (plain endpoint, no speculative decoding). No valid result yet: the first full run
+(2026-12-14 02:44 UTC, Mac Studio VM, run dir `ripple65b-bf16-frozen_pcbbench_20261214T024442Z`)
+is void.
+
+- At 04:19:54 UTC the Modal workspace was disabled. Every later call (3,232) got HTTP 404
+  "workspace ... is disabled". The runner kept going and scored those trials as failures, so its
+  scores.md (Pass@1 19.6) measures the outage, not the model. Do not quote it.
+- Before the cutoff, 1,013 calls were answered, but 666 of them hit the 8,192-token max_tokens
+  limit and 632 were empty. So the early trials are not a clean partial result either. The output
+  limit and the empty answers need explaining before a rerun.
+- The runner does not stop when an endpoint keeps failing. Until it does, watch a long run's
+  relay log, or a dead endpoint turns into a full set of failed trials.
+
+The command (16 parallel requests suits a 7.7 GB machine; 32 risks running out of memory):
 
 ```bash
 (cd ~/ripple_lora && .venv/bin/modal deploy ripple_serve.py)
