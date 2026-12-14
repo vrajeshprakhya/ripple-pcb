@@ -28,6 +28,7 @@ import pathlib
 import shutil
 import subprocess
 import sys
+import signal
 import tempfile
 import time
 
@@ -98,10 +99,42 @@ def bwrap_cmd(*, run_dir: pathlib.Path, venv: pathlib.Path, harness: pathlib.Pat
     return cmd + inner
 
 
+def run_watched(cmd: list[str], log_path: pathlib.Path, abort_file: pathlib.Path, timeout_s: float,
+                poll_s: float = 5.0) -> tuple[int, str]:
+    """Run the sandbox; stop it early if the relay writes its abort file. Returns (exit code, abort reason)."""
+    with open(log_path, "w") as log:
+        p = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
+        deadline = time.time() + timeout_s
+        reason = ""
+        while p.poll() is None:
+            if abort_file.exists():
+                try:
+                    reason = json.loads(abort_file.read_text()).get("reason") or "relay aborted"
+                except (OSError, ValueError):
+                    reason = "relay aborted"
+            elif time.time() > deadline:
+                reason = f"timeout after {timeout_s:.0f}s"
+            if reason:
+                p.send_signal(signal.SIGTERM)  # bwrap --die-with-parent takes the sandbox down with it
+                try:
+                    p.wait(timeout=30)
+                except subprocess.TimeoutExpired:
+                    p.kill()
+                    p.wait()
+                break
+            time.sleep(poll_s)
+        if not reason and abort_file.exists():  # tripped on the last calls of a run that then ended
+            reason = json.loads(abort_file.read_text()).get("reason") or "relay aborted"
+        return p.returncode, reason
+
+
 def resume_tasks(a, ws: pathlib.Path) -> list[int]:
     """Tasks of the earlier run (chain) that do not yet have a.trials finished trials."""
     import summarize
     old = json.loads((a.resume / "meta.json").read_text())
+    if old.get("aborted"):
+        sys.exit(f"{a.resume.name} was aborted ({old['aborted']}); its trials after the endpoint failed are "
+                 "not real results, so it cannot be resumed. Start a fresh run.")
     mismatch = {k: (old.get(k), v) for k, v in
                 {"label": a.label, "suite": a.suite, "upstream_model": a.model, "base_url": a.base_url}.items()
                 if old.get(k) != v}
@@ -135,6 +168,11 @@ def main(argv=None) -> int:
     ap.add_argument("--cpu-seconds", type=int, default=1800, help="CPU-time limit per process")
     ap.add_argument("--mem-gb", type=int, default=4, help="address-space limit per process")
     ap.add_argument("--timeout-hours", type=float, default=24)
+    ap.add_argument("--abort-consecutive", type=int, default=8,
+                    help="relay aborts the run after this many failed calls in a row (0 = never)")
+    ap.add_argument("--abort-window", type=int, default=50)
+    ap.add_argument("--abort-rate", type=float, default=0.5,
+                    help="relay aborts when more than this share of the last --abort-window calls failed")
     ap.add_argument("--resume", type=pathlib.Path,
                     help="earlier run dir of the same arm: rerun only its tasks with fewer than --trials "
                          "finished trials; summarize.py then merges the chain")
@@ -186,7 +224,8 @@ def main(argv=None) -> int:
     relay_log = run_dir / "relay_calls.jsonl"
     relay_cmd = [sys.executable, "-I", str(HERE / "proxy.py"), "--socket", str(sock), "--log", str(relay_log),
                  "--model", a.model, "--base-url", a.base_url, "--key-file", a.key_file, "--key-env", a.key_env,
-                 "--budget-usd", str(a.budget_usd)]
+                 "--budget-usd", str(a.budget_usd), "--abort-consecutive", str(a.abort_consecutive),
+                 "--abort-window", str(a.abort_window), "--abort-rate", str(a.abort_rate)]
     for p in a.provider or []:
         relay_cmd += ["--provider", p]
     if a.any_provider:
@@ -205,9 +244,8 @@ def main(argv=None) -> int:
                         cpu_s=a.cpu_seconds, mem_gb=a.mem_gb, inner=inner)
         print(f"run dir: {run_dir}", flush=True)
         t0 = time.time()
-        with open(run_dir / "runner.log", "w") as log:
-            rc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT,
-                                timeout=a.timeout_hours * 3600).returncode
+        rc, aborted = run_watched(cmd, run_dir / "runner.log", pathlib.Path(str(relay_log) + ".abort"),
+                                  a.timeout_hours * 3600)
         print(f"runner exit {rc} after {time.time() - t0:.0f}s", flush=True)
     finally:
         relay.terminate()
@@ -218,7 +256,13 @@ def main(argv=None) -> int:
     changed = sorted(k for k in before if after.get(k) != before[k])
     meta.update({"runner_exit": rc, "verifier_files_changed": changed,
                  "finished": dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")})
+    if aborted:
+        meta["aborted"] = aborted
     (run_dir / "meta.json").write_text(json.dumps(meta, indent=2))
+    if aborted:
+        print(f"ABORTED, NOT SCORED: {aborted}. The run directory is kept for diagnosis; "
+              "start a fresh run once the endpoint is healthy.", flush=True)
+        return 3
     if changed:
         print(f"WARNING: verifier/runner files changed during the run: {changed}. Results are not trustworthy.")
 

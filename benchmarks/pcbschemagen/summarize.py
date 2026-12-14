@@ -206,6 +206,10 @@ def main(argv=None) -> int:
     if len(argv) != 1:
         sys.exit(__doc__)
     run_dir = pathlib.Path(argv[0])
+    aborted = json.loads((run_dir / "meta.json").read_text()).get("aborted")
+    if aborted:
+        print(f"{run_dir.name}: ABORTED, NOT SCORED ({aborted})")
+        return 3
     s = summarize(run_dir)
     (run_dir / "scores.json").write_text(json.dumps(s, indent=2))
     text = render(s)
