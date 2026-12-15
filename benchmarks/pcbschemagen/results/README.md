@@ -41,6 +41,9 @@ including hidden reasoning, were never recorded.
 | `ripple65b-bf16-frozen_pcbbench_20261215T013529Z` | Ripple 65B | 0 | no: killed | Resume killed after 3 minutes by a false trip of the operator's cost guard (its projection mixed in earlier launches' cost). Not marked aborted in `meta.json`; no trials finished |
 | `ripple65b-bf16-frozen_pcbbench_20261215T013840Z` | Ripple 65B | 870 | **yes: final Ripple score** (merges with `…T004519Z`) | Tasks 5–65, 64 parallel trials, `--mem-gb 8`. 3,120 calls in this launch (3,351 with tasks 1–4), none failed |
 
+`reasoning_probe_20261215/` holds raw Ripple responses with the reasoning parser bypassed: the `<think>` …
+`</think>` delimiters, and a cut-off call whose reasoning never closed. See its README.
+
 ## Final scores (n = 15 trials per task, 62 tasks)
 
 | Tier | Tasks | Gemma-4-31B Pass@1 | Pass@5 | Ripple 65B Pass@1 | Pass@5 |
