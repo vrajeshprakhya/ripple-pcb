@@ -1,0 +1,160 @@
+from skidl import *
+
+# --- Nets ---
+vin = Net("VIN")
+vout = Net("VOUT")
+gnd = Net("GND")
+vdd_3v3 = Net("VDD_3V3")
+
+# Isolated Domains
+gnd_hs = Net("GND_HS")
+vdd_hs = Net("VDD_HS")
+vee_hs = Net("VEE_HS")
+
+gnd_ls = Net("GND_LS")
+vdd_ls = Net("VDD_LS")
+vee_ls = Net("VEE_LS")
+
+# Signal Nets
+pwm_hs = Net("PWM_HS")
+pwm_ls = Net("PWM_LS")
+can_txd = Net("CAN_TXD")
+can_rxd = Net("CAN_RXD")
+can_h = Net("CANH")
+can_l = Net("CANL")
+curr_sense_out = Net("CURR_SENSE_OUT")
+
+# --- Templates ---
+R_0805 = Part("test", "R", TEMPLATE, footprint="test:R_0805")
+C_0805 = Part("test", "C", TEMPLATE, footprint="test:C_0805")
+
+# --- MCU ---
+mcu = Part("test", "STM32F103C8T6", footprint="test:STM32F103C8T6")
+mcu[24, 36, 48] += vdd_3v3
+mcu[23, 35, 47, 8] += gnd
+mcu[44] += gnd # BOOT0
+mcu[7] += vdd_3v3 # NRST pull-up
+mcu[29] += pwm_hs # PA8
+mcu[42] += pwm_ls # PB6
+mcu[26] += can_txd # PB13
+mcu[25] += can_rxd # PB12
+mcu[10] += curr_sense_out # PA0 (ADC)
+# Unused pins
+mcu[1, 2, 3, 4, 5, 6, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 27, 28, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 43, 45, 46] += NC
+
+# MCU Decoupling
+c_mcu1 = C_0805(value="100nF")
+c_mcu1[1] += vdd_3v3
+c_mcu1[2] += gnd
+
+# --- Power Supply (3.3V) ---
+reg = Part("test", "TPS54302", footprint="test:TPS54302")
+reg[3] += vin
+reg[1] += gnd
+reg[2] += Net("SW_REG")
+reg[4] += vdd_3v3 # Simplified feedback
+reg[5] += NC
+reg[6] += Net("BOOT_REG")
+c_reg1 = C_0805(value="100nF")
+c_reg1[1] += vdd_3v3
+c_reg1[2] += gnd
+
+# --- CAN Transceiver ---
+can_trv = Part("test", "SN65HVD230", footprint="test:SN65HVD230")
+can_trv[3] += vdd_3v3
+can_trv[2] += gnd
+can_trv[1] += can_txd
+can_trv[4] += can_rxd
+can_trv[7] += can_h
+can_trv[6] += can_l
+can_trv[8] += gnd # High speed mode
+can_trv[5] += NC # VREF is output, mark NC for ERC
+c_can1 = C_0805(value="100nF")
+c_can1[1] += vdd_3v3
+c_can1[2] += gnd
+
+# --- Current Sense ---
+ina = Part("test", "INA240A1", footprint="test:INA240A1")
+ina[6] += vdd_3v3
+ina[2, 4] += gnd
+ina[7, 3] += gnd # REF pins
+ina[8] += Net("SENSE_IN+")
+ina[1] += Net("SENSE_IN-")
+ina[5] += curr_sense_out
+c_ina1 = C_0805(value="100nF")
+c_ina1[1] += vdd_3v3
+c_ina1[2] += gnd
+
+# --- High Side Drive ---
+iso_hs = Part("test", "MGJ2D121505SC", footprint="test:MGJ2D121505SC")
+iso_hs[1] += vdd_3v3
+iso_hs[2] += gnd
+iso_hs[7] += vdd_hs
+iso_hs[6] += gnd_hs
+iso_hs[5] += vee_hs
+
+drv_hs = Part("test", "UCC5390E", footprint="test:UCC5390E")
+drv_hs[1] += vdd_3v3
+drv_hs[4] += gnd
+drv_hs[2] += pwm_hs
+drv_hs[3] += gnd
+drv_hs[5] += vdd_hs
+drv_hs[7] += gnd_hs
+drv_hs[8] += vee_hs
+c_drv_hs1 = C_0805(value="100nF")
+c_drv_hs1[1] += vdd_3v3
+c_drv_hs1[2] += gnd
+
+q_hs = Part("test", "IMZA65R015M2H", footprint="test:IMZA65R015M2H")
+rg_hs = R_0805(value="10")
+drv_hs[6] += rg_hs[1]
+rg_hs[2] += q_hs[4]
+q_hs[1] += vin
+q_hs[2] += Net("SW_NODE")
+q_hs[3] += gnd_hs # Kelvin Source
+drv_hs[7] += q_hs[3] # Driver GND2 to Kelvin Source
+
+# --- Low Side Drive ---
+iso_ls = Part("test", "MGJ2D121505SC", footprint="test:MGJ2D121505SC")
+iso_ls[1] += vdd_3v3
+iso_ls[2] += gnd
+iso_ls[7] += vdd_ls
+iso_ls[6] += gnd_ls
+iso_ls[5] += vee_ls
+
+drv_ls = Part("test", "UCC5390E", footprint="test:UCC5390E")
+drv_ls[1] += vdd_3v3
+drv_ls[4] += gnd
+drv_ls[2] += pwm_ls
+drv_ls[3] += gnd
+drv_ls[5] += vdd_ls
+drv_ls[7] += gnd_ls
+drv_ls[8] += vee_ls
+c_drv_ls1 = C_0805(value="100nF")
+c_drv_ls1[1] += vdd_3v3
+c_drv_ls1[2] += gnd
+
+q_ls = Part("test", "IMZA65R015M2H", footprint="test:IMZA65R015M2H")
+rg_ls = R_0805(value="10")
+drv_ls[6] += rg_ls[1]
+rg_ls[2] += q_ls[4]
+q_ls[1] += Net("SW_NODE")
+q_ls[2] += Net("SENSE_IN+")
+q_ls[3] += gnd_ls # Kelvin Source
+drv_ls[7] += q_ls[3] # Driver GND2 to Kelvin Source
+
+# --- Output Filter ---
+l_out = Part("test", "Inductor_power", footprint="test:Inductor_power")
+l_out[1,2,3,4,5,6] += Net("SW_NODE")
+l_out[7,8,9,10,11,12] += vout
+
+c_out = Part("test", "C_film", footprint="test:C_film")
+c_out[1] += vout
+c_out[2] += Net("SENSE_IN-")
+
+# Shunt Resistor for current sense
+r_shunt = R_0805(value="10")
+r_shunt[1] += Net("SENSE_IN-")
+r_shunt[2] += gnd
+
+ERC()

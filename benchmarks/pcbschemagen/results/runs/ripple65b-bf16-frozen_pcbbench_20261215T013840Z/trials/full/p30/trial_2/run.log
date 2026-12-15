@@ -1,0 +1,14 @@
+--- Stage 1: Component Selection ---
+  Selected: ['AD8495', 'C'] (4196 tokens)
+
+=== REx: Task 30, max_steps=3 ===
+
+--- REx: Initial generation ---
+
+Result: PASS
+Best reward: 1.000
+Steps used: 0/3
+Attempt rewards: [1.0]
+Duration: 133.6s
+Stats saved to ~/ripple-pcb/benchmarks/pcbschemagen/.work/runs/ripple65b-bf16-frozen_pcbbench_20261215T013840Z/ws/task/feedback_runs/ripple65b-bf16-frozen_auto_20261215_013840/workspaces/full/p30/trial_2/task/p30_results/task_30_stats.json
+
