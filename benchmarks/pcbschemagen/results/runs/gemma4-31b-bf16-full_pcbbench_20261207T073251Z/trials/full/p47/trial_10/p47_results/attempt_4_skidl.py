@@ -1,0 +1,105 @@
+from skidl import *
+
+# Define Nets
+pack_pos = Net("PACK+")
+pack_neg = Net("PACK-")
+vdd = Net("VDD")
+sda = Net("SDA")
+scl = Net("SCL")
+alert = Net("ALERT")
+chg = Net("CHG")
+dsg = Net("DSG")
+ntc = Net("NTC")
+
+# Cell Nodes (0 to 4 for 5S)
+cell0 = Net("CELL0")
+cell1 = Net("CELL1")
+cell2 = Net("CELL2")
+cell3 = Net("CELL3")
+cell4 = Net("CELL4")
+
+# Templates
+R_0805 = Part("test", "R", TEMPLATE, footprint="test:R_0805")
+C_0805 = Part("test", "C", TEMPLATE, footprint="test:C_0805")
+
+# LDO for 3.3V
+ldo = Part("test", "TLV1117-33", footprint="test:TLV1117-33")
+ldo[3] += pack_pos
+ldo[1] += pack_neg
+ldo[2] += vdd
+ldo[4] += vdd
+
+# LDO Decoupling
+c_ldo_in = C_0805(value="1uF")
+c_ldo_in[1] += pack_pos
+c_ldo_in[2] += pack_neg
+
+c_ldo_out = C_0805(value="100nF")
+c_ldo_out[1] += vdd
+c_ldo_out[2] += pack_neg
+
+# BQ76920 AFE
+u1 = Part("test", "BQ76920", footprint="test:BQ76920")
+u1[3] += pack_neg # VSS
+u1[10] += pack_pos # BAT
+u1[19] += pack_pos # REGSRC
+u1[18] += vdd # REGOUT
+
+# Decoupling for BQ76920
+c_bq_dec = C_0805(value="100nF")
+c_bq_dec[1] += vdd
+c_bq_dec[2] += pack_neg
+
+# I2C Interface
+u1[4] += sda
+u1[5] += scl
+r_sda = R_0805(value="4.7k")
+r_scl = R_0805(value="4.7k")
+vdd += r_sda[1], r_scl[1]
+sda += r_sda[2]
+scl += r_scl[2]
+
+# Output Signals
+u1[20] += alert
+u1[2] += chg
+u1[1] += dsg
+
+# Temperature Sensing
+u1[6] += ntc
+
+# Current Sense
+u1[8] += pack_pos # SRP
+u1[9] += pack_neg # SRN
+
+# Cell Sampling and Balancing Network
+u1[17] += pack_neg # VC0
+
+# Mapping VC1-VC5 to CELL0-CELL4
+cells_mapping = [
+    (u1[16], cell0), # VC1
+    (u1[15], cell1), # VC2
+    (u1[14], cell2), # VC3
+    (u1[13], cell3), # VC4
+    (u1[12], cell4), # VC5
+]
+
+for pin, node in cells_mapping:
+    # RC Filter Resistor
+    r_filt = R_0805(value="1k")
+    node += r_filt[1]
+    pin += r_filt[2]
+    
+    # Balancing Resistor
+    r_bal = R_0805(value="47")
+    node += r_bal[1]
+    pin += r_bal[2]
+
+# Internal Capacitor CAP1
+c_cap1 = C_0805(value="100nF")
+u1[7] += c_cap1[1]
+c_cap1[2] += pack_neg
+
+# Unused pins
+u1[11] += NC
+
+ERC()

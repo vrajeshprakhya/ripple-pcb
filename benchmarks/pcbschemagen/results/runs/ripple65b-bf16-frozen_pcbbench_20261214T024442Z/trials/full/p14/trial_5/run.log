@@ -1,0 +1,14 @@
+--- Stage 1: Component Selection ---
+  Selected: ['UCC27211', 'R', 'C'] (3707 tokens)
+
+=== REx: Task 14, max_steps=3 ===
+
+--- REx: Initial generation ---
+
+Result: PASS
+Best reward: 1.000
+Steps used: 0/3
+Attempt rewards: [1.0]
+Duration: 159.2s
+Stats saved to ~/ripple-pcb/benchmarks/pcbschemagen/.work/runs/ripple65b-bf16-frozen_pcbbench_20261214T024442Z/ws/task/feedback_runs/ripple65b-bf16-frozen_auto_20261214_024442/workspaces/full/p14/trial_5/task/p14_results/task_14_stats.json
+

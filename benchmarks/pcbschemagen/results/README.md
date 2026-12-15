@@ -16,11 +16,15 @@ of the record.
 | `runner.log` | The runner's own progress output |
 | `summary.csv` | The runner's per-trial summary |
 | `trials/full/p<task>/trial_<n>/task_<id>_stats.json` | Per trial: tier, status, best reward, and per attempt the tokens, latency, whether a code block came back, reward and the verifier layer that failed |
+| `trials/full/p<task>/trial_<n>/p<task>_results/attempt_<k>_skidl.py` | The design the model wrote on attempt k (SKiDL Python), exactly as the verifier scored it. Attempts whose answer had no code block have no file |
+| `trials/full/p<task>/trial_<n>/run.log` | The trial's own progress log: Stage-1 component selection, each attempt's verifier output and feedback |
+| `unfinished_trials/full/p<task>/trial_<n>/…` | Designs from trials that were still running when the run ended or was stopped; not scored |
 
 `driver_logs/` holds the shell logs of the unattended launches (warm-up, run directory, exit).
 
-Not included: the benchmark workspace (PCBSchemaGen code is PolyForm Noncommercial), prompts, and
-the designs models generated.
+Not included: the benchmark workspace copied into each run (PCBSchemaGen code, prompt templates,
+task configs and component libraries, PolyForm Noncommercial). Full prompts and answer text,
+including hidden reasoning, were never recorded.
 
 ## Runs
 

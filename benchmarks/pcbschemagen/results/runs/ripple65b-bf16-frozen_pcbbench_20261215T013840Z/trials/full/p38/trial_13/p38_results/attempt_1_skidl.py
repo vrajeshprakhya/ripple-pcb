@@ -1,0 +1,60 @@
+from skidl import *
+
+# Nets
+VDD3V3 = Net("VDD3V3")
+GND = Net("GND")
+TXD = Net("TXD")
+RXD = Net("RXD")
+DE_RE = Net("DE_RE")
+A = Net("A")
+B = Net("B")
+
+# Templates
+R_0805 = Part("test", "R", TEMPLATE, footprint="test:R_0805")
+C_0805 = Part("test", "C", TEMPLATE, footprint="test:C_0805")
+
+# SP3485 transceiver
+u1 = Part("test", "SP3485", footprint="test:SP3485")
+u1[1] += RXD      # RO
+u1[2] += DE_RE    # ~RE
+u1[3] += DE_RE    # DE
+u1[4] += TXD      # DI
+u1[5] += GND      # GND
+u1[6] += A        # A
+u1[7] += B        # B
+u1[8] += VDD3V3   # VCC
+
+# Decoupling capacitor for SP3485
+c1 = C_0805(value="100nF")
+c1[1] += VDD3V3
+c1[2] += GND
+
+# Termination resistor (120 ohm across A and B)
+r1 = R_0805(value="120")
+r1[1] += A
+r1[2] += B
+
+# Bus biasing: pull-up on A, pull-down on B
+r2 = R_0805(value="1k")
+r2[1] += A
+r2[2] += VDD3V3
+
+r3 = R_0805(value="1k")
+r3[1] += B
+r3[2] += GND
+
+# ESD protection
+u2 = Part("test", "TPD4E05U06", footprint="test:TPD4E05U06")
+u2[1] += A   # D1+
+u2[4] += B   # D2+
+u2[3] += GND
+u2[8] += GND
+# Unused pins
+u2[2] += NC  # D1-
+u2[5] += NC  # D2-
+u2[6] += NC
+u2[7] += NC
+u2[9] += NC
+u2[10] += NC
+
+ERC()

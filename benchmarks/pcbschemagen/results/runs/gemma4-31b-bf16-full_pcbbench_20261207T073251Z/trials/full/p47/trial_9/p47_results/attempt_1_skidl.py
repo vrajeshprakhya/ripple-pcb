@@ -1,0 +1,119 @@
+from skidl import *
+
+# Define Nets
+pack_pos = Net("PACK+")
+pack_neg = Net("PACK-")
+vdd = Net("VDD") # 3.3V from REGOUT
+gnd = Net("GND") # System Ground / PACK-
+sda = Net("SDA")
+scl = Net("SCL")
+alert_out = Net("ALERT")
+chg_out = Net("CHG")
+dsg_out = Net("DSG")
+
+# Cell Nets
+cell0 = Net("CELL0") # Same as pack_neg
+cell1 = Net("CELL1")
+cell2 = Net("CELL2")
+cell3 = Net("CELL3")
+cell4 = Net("CELL4")
+cell5 = Net("CELL5") # Same as pack_pos
+
+# Templates
+R_0805 = Part("test", "R", TEMPLATE, footprint="test:R_0805")
+C_0805 = Part("test", "C", TEMPLATE, footprint="test:C_0805")
+
+# Instantiate AFE
+u1 = Part("test", "BQ76920", footprint="test:BQ76920")
+
+# Power and Ground
+u1[3] += gnd         # VSS
+u1[10] += pack_pos   # BAT
+u1[19] += pack_pos   # REGSRC
+u1[18] += vdd        # REGOUT
+
+# Decoupling
+c_dec = C_0805(value="100nF")
+c_dec[1] += vdd
+c_dec[2] += gnd
+
+# Internal Cap
+u1[7] += gnd         # CAP1
+
+# Cell Connections (RC Sampling & Balancing)
+# Cell 0 (Bottom)
+u1[17] += cell0
+cell0 += gnd
+
+# Cell 1
+r_samp1 = R_0805(value="1k")
+r_bal1 = R_0805(value="1k")
+cell1 += r_samp1[1]
+r_samp1[2] += u1[16]
+u1[16] += r_bal1[1]
+r_bal1[2] += cell0
+
+# Cell 2
+r_samp2 = R_0805(value="1k")
+r_bal2 = R_0805(value="1k")
+cell2 += r_samp2[1]
+r_samp2[2] += u1[15]
+u1[15] += r_bal2[1]
+r_bal2[2] += cell1
+
+# Cell 3
+r_samp3 = R_0805(value="1k")
+r_bal3 = R_0805(value="1k")
+cell3 += r_samp3[1]
+r_samp3[2] += u1[14]
+u1[14] += r_bal3[1]
+r_bal3[2] += cell2
+
+# Cell 4
+r_samp4 = R_0805(value="1k")
+r_bal4 = R_0805(value="1k")
+cell4 += r_samp4[1]
+r_samp4[2] += u1[13]
+u1[13] += r_bal4[1]
+r_bal4[2] += cell3
+
+# Cell 5 (Top)
+r_samp5 = R_0805(value="1k")
+r_bal5 = R_0805(value="1k")
+cell5 += r_samp5[1]
+r_samp5[2] += u1[12]
+u1[12] += r_bal5[1]
+r_bal5[2] += cell4
+cell5 += pack_pos
+
+# Current Sensing
+u1[8] += pack_pos    # SRP
+u1[9] += pack_neg    # SRN (Assuming low-side or shunt connection)
+
+# I2C Interface
+u1[4] += sda
+u1[5] += scl
+
+r_sda = R_0805(value="4.7k")
+r_scl = R_0805(value="4.7k")
+vdd += r_sda[1], r_scl[1]
+sda += r_sda[2]
+scl += r_scl[2]
+
+# Control Outputs
+u1[1] += dsg_out     # DSG
+u1[2] += chg_out     # CHG
+u1[20] += alert_out  # ALERT
+
+# NTC Temperature Sensing
+r_ntc = R_0805(value="10k") # Representing NTC
+r_pull = R_0805(value="10k")
+vdd += r_pull[1]
+r_pull[2] += u1[6]
+u1[6] += r_ntc[1]
+r_ntc[2] += gnd
+
+# Unused Pins
+u1[11] += NC
+
+ERC()
