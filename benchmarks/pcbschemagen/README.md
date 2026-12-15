@@ -74,20 +74,51 @@ container mid-request keeps billing. For long runs, use an always-on machine:
 unattended (`remote/run_pending.sh`). `check_grader.py` confirms a new machine's verifier scores the
 fixtures as the reference machine did.
 
-### Pending runs (2026-12-07)
+### Gemma-4-31B reproduction (acceptance gate): passed
 
-Gemma-4-31B reproduction gate: 47 of 62 tasks done ($1.32), 15 hard-tier tasks left.
+Completed 2026-12-14 (UTC). The run was split in two: 47 tasks on 2026-12-07 on the laptop, and the
+other 15 resumed on 2026-12-14 in the Lima VM on the Mac Studio (Ubuntu 26.04, aarch64, 10 vCPU, 32 GiB).
+Same settings in both parts: `google/gemma-4-31b-it` via OpenRouter, provider OpenInference only (no
+fallbacks), temperature 0.5 (runner default), 15 trials per task, `--parallel-threads 6`,
+PCBSchemaGen a4bf0b6. All 36 verifier files hash the same in both parts.
 
-```bash
-python3 benchmarks/pcbschemagen/run.py --suite pcbbench --label gemma4-31b-bf16-full \
-    --model google/gemma-4-31b-it --provider OpenInference --no-fallbacks --trials 15 \
-    --parallel-threads 6 --budget-usd 10 --timeout-hours 12 \
-    --resume benchmarks/pcbschemagen/.work/runs/gemma4-31b-bf16-full_pcbbench_20261207T073251Z
-```
+| PCBBench | Tasks | Trials | Pass@1 (95% CI) | Pass@5 (95% CI) | Paper Pass@1 / Pass@5 |
+|---|---|---|---|---|---|
+| Easy | 17 | 255 | 98.4 (95.3-100.0) | 100.0 (100.0-100.0) | 98.0 / 100 |
+| Medium | 28 | 420 | 94.0 (87.4-98.6) | 99.4 (98.3-100.0) | 91.9 / 97.6 |
+| Hard | 17 | 255 | 44.7 (28.2-61.2) | 72.2 (53.3-88.7) | 47.1 / 80.0 |
+| All | 62 | 930 | 81.7 (73.7-89.2) | 92.1 (85.7-97.3) | 81.3 / 93.4 |
 
-Frozen Ripple 65B, bf16 on Modal (plain endpoint, no speculative decoding): nothing finished, start
-fresh. Roughly 4 to 5 hours at 16 parallel requests (one container; this machine has 7.7 GB of RAM,
-so 32 risks running out of memory). The app was stopped to end billing; redeploy first.
+The paper's All row (Pass@1 81.3, Pass@5 93.4) lies inside this run's 95% intervals, as do seven of
+its eight tier figures, so the harness reproduces the published row and Ripple results from it are
+comparable to the paper's table. The exception is Medium Pass@5: the paper's 97.6 is just below this
+run's interval (98.3-100.0). The run scored higher there (99.4), with 22 of 28 medium tasks at 15/15;
+near the ceiling, a task-level bootstrap gives a very narrow interval.
+
+- Relay: 2,786 calls, $2.21 in total (both parts), all answered calls served by OpenInference,
+  none cut off at max_tokens, no empty answers.
+- **Not infrastructure clean:** 10 calls (all in the resumed part, 2026-12-14 01:31-02:40 UTC) got
+  HTTP 429 "temporarily rate-limited upstream" from OpenInference after 6 attempts each. Their trials
+  are scored as failures. The relay log does not record which trials they were, so the scores above
+  are a lower bound: at most 10 more passes, which is at most +1.1 points on All Pass@1.
+- Hardest tasks: 49, 55 and 62 passed 0 of 15; 18, 19, 20 and 21 passed at most 4 of 15.
+
+### Pending: frozen Ripple 65B (first run void)
+
+bf16 on Modal (plain endpoint, no speculative decoding). No valid result yet: the first full run
+(2026-12-14 02:44 UTC, Mac Studio VM, run dir `ripple65b-bf16-frozen_pcbbench_20261214T024442Z`)
+is void.
+
+- At 04:19:54 UTC the Modal workspace was disabled. Every later call (3,232) got HTTP 404
+  "workspace ... is disabled". The runner kept going and scored those trials as failures, so its
+  scores.md (Pass@1 19.6) measures the outage, not the model. Do not quote it.
+- Before the cutoff, 1,013 calls were answered, but 666 of them hit the 8,192-token max_tokens
+  limit and 632 were empty. So the early trials are not a clean partial result either. The output
+  limit and the empty answers need explaining before a rerun.
+- The runner does not stop when an endpoint keeps failing. Until it does, watch a long run's
+  relay log, or a dead endpoint turns into a full set of failed trials.
+
+The command (16 parallel requests suits a 7.7 GB machine; 32 risks running out of memory):
 
 ```bash
 (cd ~/ripple_lora && .venv/bin/modal deploy ripple_serve.py)
@@ -159,7 +190,8 @@ minutes (thresholds are flags on `run.py`). An aborted run cannot be resumed; st
 Before any Ripple number is reported, reproduce a published row with this harness. Gemma-4-31B on
 PCBBench (paper: Pass@1 81.3, Pass@5 93.4 at n=15) is the reference: it is open-weight, on OpenRouter,
 and the paper's runner was built around it. A result outside the bootstrap interval means the
-harness, endpoint or settings differ from the paper's, and must be explained first.
+harness, endpoint or settings differ from the paper's, and must be explained first. Passed on
+2026-12-14: see [Gemma-4-31B reproduction](#gemma-4-31b-reproduction-acceptance-gate-passed).
 
 ## Findings so far
 
