@@ -25,12 +25,12 @@ Compare frozen, tools-only, SFT, RL-only and SFT+RL under matched inference budg
 
 ## Status
 
-Initial research scaffold; no benchmark scores or trained checkpoints are claimed. The RC generator and analytic verifier are pilots, not full PCB verification. Benchmark adapters and model-specific training integration require implementation and validation.
+Initial research scaffold; no benchmark scores or trained checkpoints are claimed. The RC generator and analytic verifier are pilots. The SKiDL data pipeline ([synthetic/skidl/](synthetic/skidl/README.md)) builds verified training records for 11 circuit families with build, ERC, structural and ngspice checks; it is not full PCB verification. Benchmark adapters and model-specific training integration require implementation and validation.
 
 ## Layout
 
-- `synthetic/`: independent circuit task generation
-- `verification/`: electrical verification
+- `synthetic/`: independent circuit task generation; `synthetic/skidl/` builds the verified SKiDL SFT/RLVR JSONL; [DATASETS.md](synthetic/DATASETS.md) surveys external circuit datasets
+- `verification/`: electrical verification (SKiDL harness, structural checks, ngspice testbenches)
 - `training/`: SFT and RLVR plans
 - `benchmarks/`: evaluation protocol
 - `modal/`: cloud execution scaffold
