@@ -1,0 +1,124 @@
+{
+    "task_id": 9,
+    "task_level": "Medium",
+    "task_category": "PowerStage",
+    "model": "ripple65b-bf16-frozen",
+    "model_provider": "local_vllm",
+    "model_endpoint": "http://127.0.0.1:18080/v1",
+    "scheduler": "rex",
+    "context_mode": "uca",
+    "feedback_mode": "full",
+    "verification_mode": "v2",
+    "max_steps": 3,
+    "rex_smoothing": 1.0,
+    "rex_constant": 5.0,
+    "trial_seed": 110009,
+    "timestamp_start": "2026-12-14T17:41:39",
+    "timestamp_end": "2026-12-14T17:49:02",
+    "total_duration_seconds": 442.92,
+    "status": "PASS",
+    "best_reward": 1.0,
+    "first_pass_attempt": 2,
+    "attempts_count": 2,
+    "total_steps": 1,
+    "stage1_tokens": 6499,
+    "total_prompt_tokens": 11050,
+    "total_completion_tokens": 10504,
+    "t_llm_request": 325.8747,
+    "verification_v2_final": {
+        "passed": true,
+        "reward": 1.0,
+        "layer_error_counts": {
+            "layer1_electrical": 0,
+            "layer1b_role_matching": 0,
+            "layer2_subcat_templates": 0,
+            "layer3_topology_sigs": 0,
+            "layer4_power_invariants": 0,
+            "layer5_structural_kcl": 0
+        },
+        "detected_topologies": [
+            "half_bridge"
+        ],
+        "failing_layer": null
+    },
+    "attempts_detail": [
+        {
+            "attempt_idx": 1,
+            "arm_index": 0,
+            "parent_arm": null,
+            "temperature": 0.5,
+            "prompt_tokens": 1662,
+            "completion_tokens": 7561,
+            "latency_s": 234.747,
+            "has_code": true,
+            "reward": 0.4,
+            "error_type": "topology",
+            "failing_layer": "layer4_power_invariants",
+            "error_count": 2,
+            "recurrent_error_count": 2,
+            "error_category_histogram": {
+                "system_topology_violation": 2
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 2,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [
+                "half_bridge"
+            ],
+            "first_error_message": "Kelvin violation: Q1 (IMZA65R015M2H) KS and Source on same net: {'VSW'}",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 2,
+            "arm_index": 1,
+            "parent_arm": 0,
+            "temperature": 0.8,
+            "prompt_tokens": 2889,
+            "completion_tokens": 2943,
+            "latency_s": 91.128,
+            "has_code": true,
+            "reward": 1.0,
+            "error_type": "none",
+            "failing_layer": null,
+            "error_count": 0,
+            "recurrent_error_count": 0,
+            "error_category_histogram": {},
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [
+                "half_bridge"
+            ],
+            "first_error_message": null,
+            "first_error_component": null,
+            "first_error_pin": null
+        }
+    ],
+    "rex_metrics": [
+        {
+            "step": 0,
+            "selected": "initial",
+            "reward": 1.0,
+            "done": true,
+            "n_arms": 2
+        }
+    ],
+    "attempt_rewards": [
+        0.4,
+        1.0
+    ],
+    "attempts": 2,
+    "verification_reward": 1.0,
+    "timestamp": "2026-12-14T17:49:02"
+}

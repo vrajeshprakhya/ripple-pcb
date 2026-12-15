@@ -1,0 +1,16 @@
+task,feedback,prompt_mode,trial,status,attempts,duration,prompt_tokens,completion_tokens,cost,best_reward,first_pass_attempt,failing_layer,detected_topologies
+5,full,auto,3,PASS,1,173.79,5149,1888,0.0,1.0,1,,
+5,full,auto,2,PASS,1,219.93,5700,2610,0.0,1.0,1,,
+5,full,auto,1,PASS,1,231.94,5088,3647,0.0,1.0,1,,
+9,full,auto,1,FAIL,1,296.4,22047,2855,0.0,0.4,,layer4_power_invariants,half_bridge
+9,full,auto,3,FAIL,1,374.62,22047,5498,0.0,0.4,,layer4_power_invariants,half_bridge
+9,full,auto,2,PASS,1,415.3,8335,6967,0.0,1.0,1,,half_bridge
+2,full,auto,3,FAIL,1,428.09,7506,8192,0.0,0.0,,no_code_block,
+13,full,auto,2,FAIL,1,451.5,22017,8192,0.0,0.0,,no_code_block,
+17,full,auto,1,FAIL,1,452.42,22025,8192,0.0,0.0,,no_code_block,
+13,full,auto,1,FAIL,1,451.9,22017,8192,0.0,0.0,,no_code_block,
+2,full,auto,1,FAIL,1,451.91,22080,8192,0.0,0.0,,no_code_block,
+13,full,auto,3,FAIL,1,451.86,22017,8192,0.0,0.0,,no_code_block,
+2,full,auto,2,FAIL,1,452.54,22080,8192,0.0,0.0,,no_code_block,
+17,full,auto,3,FAIL,1,452.44,22025,8192,0.0,0.0,,no_code_block,
+17,full,auto,2,FAIL,1,452.54,22025,8192,0.0,0.0,,no_code_block,

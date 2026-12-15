@@ -1,0 +1,9 @@
+task,feedback,prompt_mode,trial,status,attempts,duration,prompt_tokens,completion_tokens,cost,best_reward,first_pass_attempt,failing_layer,detected_topologies
+5,full,auto,6,PASS,1,177.08,4389,1648,0.0,1.0,1,,
+5,full,auto,14,PASS,1,185.96,6521,1376,0.0,1.0,1,,
+8,full,auto,4,PASS,1,201.01,22047,2136,0.0,1.0,1,,half_bridge
+5,full,auto,1,PASS,1,202.37,5021,2594,0.0,1.0,1,,
+5,full,auto,9,PASS,1,203.72,5597,1219,0.0,1.0,1,,
+8,full,auto,2,PASS,1,205.1,22047,1781,0.0,1.0,1,,half_bridge
+6,full,auto,13,PASS,1,210.45,4785,2964,0.0,1.0,1,,
+5,full,auto,3,PASS,1,216.54,4939,3067,0.0,1.0,1,,

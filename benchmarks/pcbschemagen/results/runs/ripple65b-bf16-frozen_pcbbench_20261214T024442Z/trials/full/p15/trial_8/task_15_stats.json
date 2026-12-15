@@ -1,0 +1,116 @@
+{
+    "task_id": 15,
+    "task_level": "Medium",
+    "task_category": "Driver",
+    "model": "ripple65b-bf16-frozen",
+    "model_provider": "local_vllm",
+    "model_endpoint": "http://127.0.0.1:18080/v1",
+    "scheduler": "rex",
+    "context_mode": "uca",
+    "feedback_mode": "full",
+    "verification_mode": "v2",
+    "max_steps": 3,
+    "rex_smoothing": 1.0,
+    "rex_constant": 5.0,
+    "trial_seed": 80015,
+    "timestamp_start": "2026-12-13T19:35:34",
+    "timestamp_end": "2026-12-13T19:43:09",
+    "total_duration_seconds": 454.87,
+    "status": "PASS",
+    "best_reward": 1.0,
+    "first_pass_attempt": 2,
+    "attempts_count": 2,
+    "total_steps": 1,
+    "stage1_tokens": 6791,
+    "total_prompt_tokens": 38826,
+    "total_completion_tokens": 11125,
+    "t_llm_request": 336.5792,
+    "verification_v2_final": {
+        "passed": true,
+        "reward": 1.0,
+        "layer_error_counts": {
+            "layer1_electrical": 0,
+            "layer1b_role_matching": 0,
+            "layer2_subcat_templates": 0,
+            "layer3_topology_sigs": 0,
+            "layer4_power_invariants": 0,
+            "layer5_structural_kcl": 0
+        },
+        "detected_topologies": [],
+        "failing_layer": null
+    },
+    "attempts_detail": [
+        {
+            "attempt_idx": 1,
+            "arm_index": 0,
+            "parent_arm": null,
+            "temperature": 0.5,
+            "prompt_tokens": 15284,
+            "completion_tokens": 8192,
+            "latency_s": 247.908,
+            "has_code": false,
+            "reward": 0.0,
+            "error_type": "code_block",
+            "failing_layer": "no_code_block",
+            "error_count": 0,
+            "recurrent_error_count": 0,
+            "error_category_histogram": {},
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": null,
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 2,
+            "arm_index": 1,
+            "parent_arm": 0,
+            "temperature": 0.7,
+            "prompt_tokens": 16751,
+            "completion_tokens": 2933,
+            "latency_s": 88.671,
+            "has_code": true,
+            "reward": 1.0,
+            "error_type": "none",
+            "failing_layer": null,
+            "error_count": 0,
+            "recurrent_error_count": 0,
+            "error_category_histogram": {},
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": null,
+            "first_error_component": null,
+            "first_error_pin": null
+        }
+    ],
+    "rex_metrics": [
+        {
+            "step": 0,
+            "selected": "initial",
+            "reward": 1.0,
+            "done": true,
+            "n_arms": 2
+        }
+    ],
+    "attempt_rewards": [
+        0.0,
+        1.0
+    ],
+    "attempts": 2,
+    "verification_reward": 1.0,
+    "timestamp": "2026-12-13T19:43:09"
+}

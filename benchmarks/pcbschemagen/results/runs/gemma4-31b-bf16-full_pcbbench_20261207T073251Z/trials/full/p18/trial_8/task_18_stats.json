@@ -1,0 +1,211 @@
+{
+    "task_id": 18,
+    "task_level": "Hard",
+    "task_category": "DC-DC",
+    "model": "gemma4-31b-bf16-full",
+    "model_provider": "local_vllm",
+    "model_endpoint": "http://127.0.0.1:18080/v1",
+    "scheduler": "rex",
+    "context_mode": "uca",
+    "feedback_mode": "full",
+    "verification_mode": "v2",
+    "max_steps": 3,
+    "rex_smoothing": 1.0,
+    "rex_constant": 5.0,
+    "trial_seed": 80018,
+    "timestamp_start": "2026-12-07T00:06:55",
+    "timestamp_end": "2026-12-07T00:09:17",
+    "total_duration_seconds": 141.74,
+    "status": "FAIL",
+    "best_reward": 0.7,
+    "first_pass_attempt": null,
+    "attempts_count": 4,
+    "total_steps": 3,
+    "stage1_tokens": 3113,
+    "total_prompt_tokens": 27478,
+    "total_completion_tokens": 9153,
+    "t_llm_request": 122.0185,
+    "verification_v2_final": {
+        "passed": false,
+        "reward": 0.7,
+        "layer_error_counts": {
+            "layer1_electrical": 0,
+            "layer1b_role_matching": 0,
+            "layer2_subcat_templates": 0,
+            "layer3_topology_sigs": 1,
+            "layer4_power_invariants": 0,
+            "layer5_structural_kcl": 0
+        },
+        "detected_topologies": [
+            "half_bridge",
+            "sync_buck"
+        ],
+        "failing_layer": "layer3_topology_sigs"
+    },
+    "attempts_detail": [
+        {
+            "attempt_idx": 1,
+            "arm_index": 0,
+            "parent_arm": null,
+            "temperature": 0.5,
+            "prompt_tokens": 2972,
+            "completion_tokens": 2287,
+            "latency_s": 30.713,
+            "has_code": true,
+            "reward": 0.5,
+            "error_type": "topology",
+            "failing_layer": "layer1b_role_matching",
+            "error_count": 4,
+            "recurrent_error_count": 4,
+            "error_category_histogram": {
+                "system_topology_violation": 4
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 2,
+                "layer2_subcat_templates": 1,
+                "layer3_topology_sigs": 1,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [
+                "half_bridge",
+                "sync_buck"
+            ],
+            "first_error_message": "Net 'N$1' has incompatible roles: IC1.2(buck_sw) vs IC1.6(buck_boot)",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 2,
+            "arm_index": 1,
+            "parent_arm": 0,
+            "temperature": 0.4,
+            "prompt_tokens": 5551,
+            "completion_tokens": 2291,
+            "latency_s": 29.868,
+            "has_code": true,
+            "reward": 0.7,
+            "error_type": "topology",
+            "failing_layer": "layer3_topology_sigs",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "system_topology_violation": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 1,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [
+                "half_bridge",
+                "sync_buck"
+            ],
+            "first_error_message": "Sync buck: missing output cap between VOUT='VIN' and PGND='GND_SEC'",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 3,
+            "arm_index": 2,
+            "parent_arm": 1,
+            "temperature": 0.4,
+            "prompt_tokens": 7921,
+            "completion_tokens": 2304,
+            "latency_s": 30.219,
+            "has_code": true,
+            "reward": 0.7,
+            "error_type": "topology",
+            "failing_layer": "layer3_topology_sigs",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "system_topology_violation": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 1,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [
+                "half_bridge",
+                "sync_buck"
+            ],
+            "first_error_message": "Sync buck: missing output cap between VOUT='VIN' and PGND='GND_SEC'",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 4,
+            "arm_index": 3,
+            "parent_arm": 1,
+            "temperature": 0.4,
+            "prompt_tokens": 7921,
+            "completion_tokens": 2271,
+            "latency_s": 31.219,
+            "has_code": true,
+            "reward": 0.7,
+            "error_type": "topology",
+            "failing_layer": "layer3_topology_sigs",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "system_topology_violation": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 1,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [
+                "half_bridge",
+                "sync_buck"
+            ],
+            "first_error_message": "Sync buck: missing output cap between VOUT='VIN' and PGND='GND_SEC'",
+            "first_error_component": null,
+            "first_error_pin": null
+        }
+    ],
+    "rex_metrics": [
+        {
+            "step": 0,
+            "selected": "initial",
+            "reward": 0.7,
+            "done": false,
+            "n_arms": 2
+        },
+        {
+            "step": 1,
+            "selected": "attempt_2",
+            "reward": 0.7,
+            "done": false,
+            "n_arms": 3
+        },
+        {
+            "step": 2,
+            "selected": "attempt_2",
+            "reward": 0.7,
+            "done": false,
+            "n_arms": 4
+        }
+    ],
+    "attempt_rewards": [
+        0.5,
+        0.7,
+        0.7,
+        0.7
+    ],
+    "attempts": 4,
+    "verification_reward": 0.7,
+    "timestamp": "2026-12-07T00:09:17"
+}

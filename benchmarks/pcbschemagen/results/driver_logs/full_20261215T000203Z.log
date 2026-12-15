@@ -1,0 +1,7 @@
+full start 2026-12-15T00:02:03Z  branch abort-dead-endpoint 41cbb45
+  warm attempt 1: HTTP 303 at 00:04:33Z
+  warm attempt 2: HTTP 200 at 00:05:04Z
+warm done 2026-12-15T00:05:04Z
+run dir: ~/ripple-pcb/benchmarks/pcbschemagen/.work/runs/ripple65b-bf16-frozen_pcbbench_20261215T000504Z
+Terminated                 python3 $H/run.py --suite pcbbench --label ripple65b-bf16-frozen --model ripple-base --base-url "$URL" --key-file ~/.ripple_modal_key --key-env RIPPLE_MODAL_KEY_UNSET --trials 15 --parallel-threads 64 --budget-usd 0 --timeout-hours 24
+full end rc=143 2026-12-15T00:27:40Z

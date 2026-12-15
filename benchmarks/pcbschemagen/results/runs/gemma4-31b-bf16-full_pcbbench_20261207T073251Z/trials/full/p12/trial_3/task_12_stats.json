@@ -1,0 +1,160 @@
+{
+    "task_id": 12,
+    "task_level": "Medium",
+    "task_category": "PowerStage",
+    "model": "gemma4-31b-bf16-full",
+    "model_provider": "local_vllm",
+    "model_endpoint": "http://127.0.0.1:18080/v1",
+    "scheduler": "rex",
+    "context_mode": "uca",
+    "feedback_mode": "full",
+    "verification_mode": "v2",
+    "max_steps": 3,
+    "rex_smoothing": 1.0,
+    "rex_constant": 5.0,
+    "trial_seed": 30012,
+    "timestamp_start": "2026-12-06T23:53:26",
+    "timestamp_end": "2026-12-06T23:54:35",
+    "total_duration_seconds": 68.54,
+    "status": "PASS",
+    "best_reward": 1.0,
+    "first_pass_attempt": 3,
+    "attempts_count": 3,
+    "total_steps": 2,
+    "stage1_tokens": 3044,
+    "total_prompt_tokens": 12205,
+    "total_completion_tokens": 2939,
+    "t_llm_request": 39.5924,
+    "verification_v2_final": {
+        "passed": true,
+        "reward": 1.0,
+        "layer_error_counts": {
+            "layer1_electrical": 0,
+            "layer1b_role_matching": 0,
+            "layer2_subcat_templates": 0,
+            "layer3_topology_sigs": 0,
+            "layer4_power_invariants": 0,
+            "layer5_structural_kcl": 0
+        },
+        "detected_topologies": [
+            "half_bridge"
+        ],
+        "failing_layer": null
+    },
+    "attempts_detail": [
+        {
+            "attempt_idx": 1,
+            "arm_index": 0,
+            "parent_arm": null,
+            "temperature": 0.5,
+            "prompt_tokens": 1763,
+            "completion_tokens": 966,
+            "latency_s": 13.276,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: Unconnected pin: PASSIVE pin 1/S of BSC052N08NS5/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/S of BSC052N08NS5/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 3/S of BSC052N08NS5/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 4/G of BSC052N08NS5/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 5/D of BSC052N08NS5/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 6/D of BSC052N08NS5/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 7/D of BSC052N08NS5/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 8/D of BSC052N08NS5/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 9/D of BSC052N08NS5/Q1.",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 2,
+            "arm_index": 1,
+            "parent_arm": 0,
+            "temperature": 0.5,
+            "prompt_tokens": 3059,
+            "completion_tokens": 950,
+            "latency_s": 12.352,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: Unconnected pin: PASSIVE pin 1/S of BSC052N08NS5/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/S of BSC052N08NS5/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 3/S of BSC052N08NS5/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 4/G of BSC052N08NS5/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 5/D of BSC052N08NS5/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 6/D of BSC052N08NS5/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 7/D of BSC052N08NS5/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 8/D of BSC052N08NS5/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 9/D of BSC052N08NS5/Q1.",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 3,
+            "arm_index": 2,
+            "parent_arm": 1,
+            "temperature": 0.5,
+            "prompt_tokens": 4339,
+            "completion_tokens": 1023,
+            "latency_s": 13.965,
+            "has_code": true,
+            "reward": 1.0,
+            "error_type": "none",
+            "failing_layer": null,
+            "error_count": 0,
+            "recurrent_error_count": 0,
+            "error_category_histogram": {},
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [
+                "half_bridge"
+            ],
+            "first_error_message": null,
+            "first_error_component": null,
+            "first_error_pin": null
+        }
+    ],
+    "rex_metrics": [
+        {
+            "step": 0,
+            "selected": "initial",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 2
+        },
+        {
+            "step": 1,
+            "selected": "attempt_2",
+            "reward": 1.0,
+            "done": true,
+            "n_arms": 3
+        }
+    ],
+    "attempt_rewards": [
+        0.3,
+        0.3,
+        1.0
+    ],
+    "attempts": 3,
+    "verification_reward": 1.0,
+    "timestamp": "2026-12-06T23:54:35"
+}

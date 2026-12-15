@@ -1,0 +1,200 @@
+{
+    "task_id": 21,
+    "task_level": "Hard",
+    "task_category": "DC-DC",
+    "model": "gemma4-31b-bf16-full",
+    "model_provider": "local_vllm",
+    "model_endpoint": "http://127.0.0.1:18080/v1",
+    "scheduler": "rex",
+    "context_mode": "uca",
+    "feedback_mode": "full",
+    "verification_mode": "v2",
+    "max_steps": 3,
+    "rex_smoothing": 1.0,
+    "rex_constant": 5.0,
+    "trial_seed": 120021,
+    "timestamp_start": "2026-12-07T00:27:52",
+    "timestamp_end": "2026-12-07T00:31:01",
+    "total_duration_seconds": 189.0,
+    "status": "FAIL",
+    "best_reward": 0.5,
+    "first_pass_attempt": null,
+    "attempts_count": 4,
+    "total_steps": 3,
+    "stage1_tokens": 3187,
+    "total_prompt_tokens": 29255,
+    "total_completion_tokens": 10151,
+    "t_llm_request": 174.7484,
+    "verification_v2_final": {
+        "passed": false,
+        "reward": 0.5,
+        "layer_error_counts": {
+            "layer1_electrical": 0,
+            "layer1b_role_matching": 2,
+            "layer2_subcat_templates": 1,
+            "layer3_topology_sigs": 0,
+            "layer4_power_invariants": 0,
+            "layer5_structural_kcl": 0
+        },
+        "detected_topologies": [
+            "half_bridge"
+        ],
+        "failing_layer": "layer1b_role_matching"
+    },
+    "attempts_detail": [
+        {
+            "attempt_idx": 1,
+            "arm_index": 0,
+            "parent_arm": null,
+            "temperature": 0.5,
+            "prompt_tokens": 3642,
+            "completion_tokens": 2815,
+            "latency_s": 43.581,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "Runtime Error (exit 1):\nTraceback (most recent call last):\n  File \"/tmp/tmphvxorymv/temp_topo_21_attempt1.py\", line 220, in <module>\n    lr[7,8,9,10,11,12] += xfmr_pri_1\n                          ^^^^^^^^^^\nNameError: name 'xfmr_pri_1' is not defined",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 2,
+            "arm_index": 1,
+            "parent_arm": 0,
+            "temperature": 0.5,
+            "prompt_tokens": 6618,
+            "completion_tokens": 2449,
+            "latency_s": 49.946,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: Unconnected pin: PASSIVE pin 6/OUTL of UCC21710/IC2.\nERC WARNING: Unconnected pin: PASSIVE pin 6/OUTL of UCC21710/IC3.",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 3,
+            "arm_index": 2,
+            "parent_arm": 0,
+            "temperature": 0.5,
+            "prompt_tokens": 6618,
+            "completion_tokens": 2412,
+            "latency_s": 42.412,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: Unconnected pin: PASSIVE pin 6/OUTL of UCC21710/IC2.\nERC WARNING: Unconnected pin: PASSIVE pin 6/OUTL of UCC21710/IC3.",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 4,
+            "arm_index": 3,
+            "parent_arm": 1,
+            "temperature": 0.5,
+            "prompt_tokens": 9190,
+            "completion_tokens": 2475,
+            "latency_s": 38.809,
+            "has_code": true,
+            "reward": 0.5,
+            "error_type": "topology",
+            "failing_layer": "layer1b_role_matching",
+            "error_count": 3,
+            "recurrent_error_count": 3,
+            "error_category_histogram": {
+                "system_topology_violation": 3
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 2,
+                "layer2_subcat_templates": 1,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [
+                "half_bridge"
+            ],
+            "first_error_message": "Net 'VCC_LOGIC' has incompatible roles: IC1.2(buck_sw) vs PS1.1(primary_vdd); IC1.2(buck_sw) vs PS2.1(primary_vdd); IC1.2(buck_sw) vs IC2.15(supply_vdd)",
+            "first_error_component": null,
+            "first_error_pin": null
+        }
+    ],
+    "rex_metrics": [
+        {
+            "step": 0,
+            "selected": "initial",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 2
+        },
+        {
+            "step": 1,
+            "selected": "initial",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 3
+        },
+        {
+            "step": 2,
+            "selected": "attempt_2",
+            "reward": 0.5,
+            "done": false,
+            "n_arms": 4
+        }
+    ],
+    "attempt_rewards": [
+        0.3,
+        0.3,
+        0.3,
+        0.5
+    ],
+    "attempts": 4,
+    "verification_reward": 0.5,
+    "timestamp": "2026-12-07T00:31:01"
+}

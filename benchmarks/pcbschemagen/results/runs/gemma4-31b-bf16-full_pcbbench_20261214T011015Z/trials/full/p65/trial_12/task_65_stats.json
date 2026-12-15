@@ -1,0 +1,156 @@
+{
+    "task_id": 65,
+    "task_level": "Hard",
+    "task_category": "Memory-System",
+    "model": "gemma4-31b-bf16-full",
+    "model_provider": "local_vllm",
+    "model_endpoint": "http://127.0.0.1:18080/v1",
+    "scheduler": "rex",
+    "context_mode": "uca",
+    "feedback_mode": "full",
+    "verification_mode": "v2",
+    "max_steps": 3,
+    "rex_smoothing": 1.0,
+    "rex_constant": 5.0,
+    "trial_seed": 120065,
+    "timestamp_start": "2026-12-13T18:37:02",
+    "timestamp_end": "2026-12-13T18:42:23",
+    "total_duration_seconds": 320.96,
+    "status": "PASS",
+    "best_reward": 1.0,
+    "first_pass_attempt": 3,
+    "attempts_count": 3,
+    "total_steps": 2,
+    "stage1_tokens": 3078,
+    "total_prompt_tokens": 21886,
+    "total_completion_tokens": 6239,
+    "t_llm_request": 314.193,
+    "verification_v2_final": {
+        "passed": true,
+        "reward": 1.0,
+        "layer_error_counts": {
+            "layer1_electrical": 0,
+            "layer1b_role_matching": 0,
+            "layer2_subcat_templates": 0,
+            "layer3_topology_sigs": 0,
+            "layer4_power_invariants": 0,
+            "layer5_structural_kcl": 0
+        },
+        "detected_topologies": [],
+        "failing_layer": null
+    },
+    "attempts_detail": [
+        {
+            "attempt_idx": 1,
+            "arm_index": 0,
+            "parent_arm": null,
+            "temperature": 0.5,
+            "prompt_tokens": 3972,
+            "completion_tokens": 2341,
+            "latency_s": 67.841,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: No drivers for net ADDR_22.\nERC WARNING: No drivers for net ADDR_23.\nERC WARNING: No drivers for net ADDR_24.\nERC WARNING: No drivers for net ADDR_25.\nERC WARNING: No drivers for net ADDR_26.\nERC WARNING: No drivers for net ADDR_29.\nERC WARNING: No drivers for net ADDR_30.\nERC WARNING: No drivers for net ADDR_31.\nERC WARNING: No drivers for net ADDR_32.\nERC WARNING: No drivers for net ADDR_33.\nERC WARNING: No drivers for net ADDR_34.\nERC WARNING: No drivers for net ADDR_35.\nERC WARNING: No drivers for net ADDR_36.\nERC WARNING: No drivers for net CTRL_15.\nERC WARNING: No drivers for net CTRL_16.\nERC WARNING: No drivers for net CTRL_17.\nERC WARNING: No drivers for net CTRL_18.\nERC WARNING: No drivers for net CTRL_19.\nERC WARNING: No drivers for net CTRL_37.\nERC WARNING: No drivers for net CTRL_38.\nERC WARNING: No drivers for net CTRL_39.\nERC WARNING: No drivers for net DATA_10.\nERC WARNING: No drivers for net DATA_11.\nERC WARNING: No drivers for net DATA_13.\nERC WARNING: No drivers for net DATA_2.\nERC WARNING: No drivers for net DATA_4.\nERC WARNING: No drivers for net DATA_42.\nERC WARNING: No drivers for net DATA_44.\nERC WARNING: No drivers for net DATA_45.\nERC WARNING: No drivers for net DATA_47.\nERC WARNING: No drivers for net DATA_48.\nERC WARNING: No drivers for net DATA_5.\nERC WARNING: No drivers for net DATA_50.\nERC WARNING: No drivers for net DATA_51.\nERC WARNING: No drivers for net DATA_53.\nERC WARNING: No drivers for net DATA_7.\nERC WARNING: No drivers for net DATA_8.\nERC WARNING: No pins attached to net ADDR_22.\nERC WARNING: No pins attached to net ADDR_23.\nERC WARNING: No pins attached to net ADDR_24.\nERC WARNING: No pins attached to net ADDR_25.\nERC WARNING: No pins attached to net ADDR_26.\nERC WARNING: No pins attached to net ADDR_29.\nERC WARNING: No pins attached to net ADDR_30.\nERC WARNING: No pins attached to net ADDR_31.\nERC WARNING: No pins attached to net ADDR_32.\nERC WARNING: No pins attached to net ADDR_33.\nERC WARNING: No pins attached to net ADDR_34.\nERC WARNING: No pins attached to net ADDR_35.\nERC WARNING: No pins attached to net ADDR_36.\nERC WARNING: No pins attached to net CTRL_15.\nERC WARNING: No pins attached to net CTRL_16.\nERC WARNING: No pins attached to net CTRL_17.\nERC WARNING: No pins attached to net CTRL_18.\nERC WARNING: No pins attached to net CTRL_19.\nERC WARNING: No pins attached to net CTRL_37.\nERC WARNING: No pins attached to net CTRL_38.\nERC WARNING: No pins attached to net CTRL_39.\nERC WARNING: No pins attached to net DATA_10.\nERC WARNING: No pins attached to net DATA_11.\nERC WARNING: No pins attached to net DATA_13.\nERC WARNING: No pins attached to net DATA_2.\nERC WARNING: No pins attached to net DATA_4.\nERC WARNING: No pins attached to net DATA_42.\nERC WARNING: No pins attached to net DATA_44.\nERC WARNING: No pins attached to net DATA_45.\nERC WARNING: No pins attached to net DATA_47.\nERC WARNING: No pins attached to net DATA_48.\nERC WARNING: No pins attached to net DATA_5.\nERC WARNING: No pins attached to net DATA_50.\nERC WARNING: No pins attached to net DATA_51.\nERC WARNING: No pins attached to net DATA_53.\nERC WARNING: No pins attached to net DATA_7.\nERC WARNING: No pins attached to net DATA_8.\nERC WARNING: Unconnected pin: PASSIVE pin 2/~ of R/R39.",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 2,
+            "arm_index": 1,
+            "parent_arm": 0,
+            "temperature": 0.5,
+            "prompt_tokens": 7418,
+            "completion_tokens": 2021,
+            "latency_s": 207.258,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: Unconnected pin: PASSIVE pin 1/~ of C/C2.\nERC WARNING: Unconnected pin: PASSIVE pin 1/~ of C/C4.\nERC WARNING: Unconnected pin: PASSIVE pin 2/~ of C/C1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/~ of C/C3.",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 3,
+            "arm_index": 2,
+            "parent_arm": 0,
+            "temperature": 0.5,
+            "prompt_tokens": 7418,
+            "completion_tokens": 1877,
+            "latency_s": 39.094,
+            "has_code": true,
+            "reward": 1.0,
+            "error_type": "none",
+            "failing_layer": null,
+            "error_count": 0,
+            "recurrent_error_count": 0,
+            "error_category_histogram": {},
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": null,
+            "first_error_component": null,
+            "first_error_pin": null
+        }
+    ],
+    "rex_metrics": [
+        {
+            "step": 0,
+            "selected": "initial",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 2
+        },
+        {
+            "step": 1,
+            "selected": "initial",
+            "reward": 1.0,
+            "done": true,
+            "n_arms": 3
+        }
+    ],
+    "attempt_rewards": [
+        0.3,
+        0.3,
+        1.0
+    ],
+    "attempts": 3,
+    "verification_reward": 1.0,
+    "timestamp": "2026-12-13T18:42:23"
+}

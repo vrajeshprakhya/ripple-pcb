@@ -1,0 +1,405 @@
+{
+  "label": "ripple65b-bf16-frozen",
+  "suite": "pcbbench",
+  "upstream_model": "ripple-base",
+  "pcbschemagen_commit": "a4bf0b6925479c9ebe3b6e334315e7fc5dc38809",
+  "temperature": "runner default (0.5)",
+  "summary_csv": "~/ripple-pcb/benchmarks/pcbschemagen/.work/runs/ripple65b-bf16-frozen_pcbbench_20261215T013840Z/ws/task/feedback_runs/ripple65b-bf16-frozen_auto_20261215_013840/summary.csv",
+  "runs": [
+    "~/ripple-pcb/benchmarks/pcbschemagen/.work/runs/ripple65b-bf16-frozen_pcbbench_20261215T004519Z",
+    "~/ripple-pcb/benchmarks/pcbschemagen/.work/runs/ripple65b-bf16-frozen_pcbbench_20261215T013840Z"
+  ],
+  "tiers": {
+    "Easy": {
+      "tasks": 17,
+      "trials": 255,
+      "pass@1": 83.92156862745097,
+      "pass@1_ci95": [
+        72.54901960784315,
+        94.50980392156862
+      ],
+      "pass@5": 99.27327574386399,
+      "pass@5_ci95": [
+        98.17829229593936,
+        99.98432939609411
+      ]
+    },
+    "All": {
+      "tasks": 62,
+      "trials": 930,
+      "pass@1": 63.01075268817205,
+      "pass@1_ci95": [
+        52.58064516129033,
+        73.54838709677419
+      ],
+      "pass@5": 74.30526462784528,
+      "pass@5_ci95": [
+        63.72767017928308,
+        84.43814250265864
+      ]
+    },
+    "Medium": {
+      "tasks": 28,
+      "trials": 420,
+      "pass@1": 81.19047619047619,
+      "pass@1_ci95": [
+        68.57142857142857,
+        92.14285714285715
+      ],
+      "pass@5": 90.02664002664004,
+      "pass@5_ci95": [
+        78.56310356310357,
+        99.55044955044954
+      ]
+    },
+    "Hard": {
+      "tasks": 17,
+      "trials": 255,
+      "pass@1": 12.15686274509804,
+      "pass@1_ci95": [
+        1.9607843137254906,
+        24.705882352941178
+      ],
+      "pass@5": 23.443223443223445,
+      "pass@5_ci95": [
+        5.88235294117647,
+        42.88260758848994
+      ]
+    }
+  },
+  "trial_status": {
+    "PASS": 586,
+    "FAIL": 344
+  },
+  "relay": {
+    "calls": 3351,
+    "ok": 3351,
+    "failed": 0,
+    "retried": 0,
+    "cost_usd": 0,
+    "uncosted_calls": 3351,
+    "providers": {
+      "null": 3351
+    },
+    "finish_length": 2132,
+    "empty_content": 2008,
+    "prompt_tokens": 30133152,
+    "completion_tokens": 19136441
+  },
+  "infra_clean": false,
+  "problems": [
+    "2132 answers hit max_tokens (benchmark sets 8192)"
+  ],
+  "per_task": {
+    "1": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "2": {
+      "n": 15,
+      "c": 9,
+      "tier": "Easy"
+    },
+    "3": {
+      "n": 15,
+      "c": 7,
+      "tier": "Easy"
+    },
+    "4": {
+      "n": 15,
+      "c": 5,
+      "tier": "Easy"
+    },
+    "5": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "6": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "7": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "8": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "9": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "10": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "11": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "12": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "13": {
+      "n": 15,
+      "c": 5,
+      "tier": "Medium"
+    },
+    "14": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "15": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "16": {
+      "n": 15,
+      "c": 0,
+      "tier": "Medium"
+    },
+    "17": {
+      "n": 15,
+      "c": 0,
+      "tier": "Hard"
+    },
+    "18": {
+      "n": 15,
+      "c": 0,
+      "tier": "Hard"
+    },
+    "19": {
+      "n": 15,
+      "c": 0,
+      "tier": "Hard"
+    },
+    "20": {
+      "n": 15,
+      "c": 0,
+      "tier": "Hard"
+    },
+    "21": {
+      "n": 15,
+      "c": 0,
+      "tier": "Hard"
+    },
+    "22": {
+      "n": 15,
+      "c": 0,
+      "tier": "Hard"
+    },
+    "23": {
+      "n": 15,
+      "c": 0,
+      "tier": "Hard"
+    },
+    "24": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "25": {
+      "n": 15,
+      "c": 7,
+      "tier": "Easy"
+    },
+    "26": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "27": {
+      "n": 15,
+      "c": 10,
+      "tier": "Easy"
+    },
+    "28": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "29": {
+      "n": 15,
+      "c": 11,
+      "tier": "Easy"
+    },
+    "30": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "31": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "32": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "33": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "34": {
+      "n": 15,
+      "c": 12,
+      "tier": "Medium"
+    },
+    "35": {
+      "n": 15,
+      "c": 14,
+      "tier": "Medium"
+    },
+    "36": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "37": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "38": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "39": {
+      "n": 15,
+      "c": 11,
+      "tier": "Medium"
+    },
+    "40": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "41": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "42": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "43": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "44": {
+      "n": 15,
+      "c": 12,
+      "tier": "Medium"
+    },
+    "45": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "46": {
+      "n": 15,
+      "c": 14,
+      "tier": "Medium"
+    },
+    "47": {
+      "n": 15,
+      "c": 0,
+      "tier": "Medium"
+    },
+    "49": {
+      "n": 15,
+      "c": 1,
+      "tier": "Hard"
+    },
+    "50": {
+      "n": 15,
+      "c": 0,
+      "tier": "Hard"
+    },
+    "51": {
+      "n": 15,
+      "c": 3,
+      "tier": "Hard"
+    },
+    "52": {
+      "n": 15,
+      "c": 12,
+      "tier": "Hard"
+    },
+    "54": {
+      "n": 15,
+      "c": 5,
+      "tier": "Hard"
+    },
+    "55": {
+      "n": 15,
+      "c": 0,
+      "tier": "Hard"
+    },
+    "56": {
+      "n": 15,
+      "c": 10,
+      "tier": "Hard"
+    },
+    "57": {
+      "n": 15,
+      "c": 1,
+      "tier": "Medium"
+    },
+    "58": {
+      "n": 15,
+      "c": 14,
+      "tier": "Medium"
+    },
+    "59": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "60": {
+      "n": 15,
+      "c": 6,
+      "tier": "Medium"
+    },
+    "61": {
+      "n": 15,
+      "c": 12,
+      "tier": "Medium"
+    },
+    "62": {
+      "n": 15,
+      "c": 0,
+      "tier": "Hard"
+    },
+    "64": {
+      "n": 15,
+      "c": 0,
+      "tier": "Hard"
+    },
+    "65": {
+      "n": 15,
+      "c": 0,
+      "tier": "Hard"
+    }
+  }
+}

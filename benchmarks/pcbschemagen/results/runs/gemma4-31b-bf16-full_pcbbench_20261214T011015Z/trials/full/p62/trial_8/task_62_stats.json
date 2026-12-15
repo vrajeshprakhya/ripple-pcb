@@ -1,0 +1,196 @@
+{
+    "task_id": 62,
+    "task_level": "Hard",
+    "task_category": "DigitalPower",
+    "model": "gemma4-31b-bf16-full",
+    "model_provider": "local_vllm",
+    "model_endpoint": "http://127.0.0.1:18080/v1",
+    "scheduler": "rex",
+    "context_mode": "uca",
+    "feedback_mode": "full",
+    "verification_mode": "v2",
+    "max_steps": 3,
+    "rex_smoothing": 1.0,
+    "rex_constant": 5.0,
+    "trial_seed": 80062,
+    "timestamp_start": "2026-12-13T18:12:22",
+    "timestamp_end": "2026-12-13T18:20:00",
+    "total_duration_seconds": 458.11,
+    "status": "FAIL",
+    "best_reward": 0.4,
+    "first_pass_attempt": null,
+    "attempts_count": 4,
+    "total_steps": 3,
+    "stage1_tokens": 3213,
+    "total_prompt_tokens": 39081,
+    "total_completion_tokens": 12169,
+    "t_llm_request": 451.1335,
+    "verification_v2_final": {
+        "passed": false,
+        "reward": 0.4,
+        "layer_error_counts": {
+            "layer1_electrical": 0,
+            "layer1b_role_matching": 2,
+            "layer2_subcat_templates": 2,
+            "layer3_topology_sigs": 0,
+            "layer4_power_invariants": 1,
+            "layer5_structural_kcl": 0
+        },
+        "detected_topologies": [],
+        "failing_layer": "layer4_power_invariants"
+    },
+    "attempts_detail": [
+        {
+            "attempt_idx": 1,
+            "arm_index": 0,
+            "parent_arm": null,
+            "temperature": 0.5,
+            "prompt_tokens": 4892,
+            "completion_tokens": 3118,
+            "latency_s": 253.242,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: Unconnected pin: PASSIVE pin 1/VBAT of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 11/PA1 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 12/PA2 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 13/PA3 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 14/PA4 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 15/PA5 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 16/PA6 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 17/PA7 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 18/PB0 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 19/PB1 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/PC13-TAMPER-RTC of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 20/PB2 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 21/PB10 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 22/PB11 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 25/PB12 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 26/PB13 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 27/PB14 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 28/PB15 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 3/PC14-OSC32_IN of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 30/PA9 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 31/PA10 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 34/PA13 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 37/PA14 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 38/PA15 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 39/PB3 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 4/PC15-OSC32_OUT of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 40/PB4 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 41/PB5 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 43/PB7 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 45/PB8 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 46/PB9 of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 5/PD0-OSC_IN of STM32F103C8T6/U1.\nERC WARNING: Unconnected pin: PASSIVE pin 5/VREF of SN65HVD230/U2.\nERC WARNING: Unconnected pin: PASSIVE pin 6/PD1-OSC_OUT of STM32F103C8T6/U1.",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 2,
+            "arm_index": 1,
+            "parent_arm": 0,
+            "temperature": 0.5,
+            "prompt_tokens": 9233,
+            "completion_tokens": 2986,
+            "latency_s": 81.7,
+            "has_code": true,
+            "reward": 0.4,
+            "error_type": "topology",
+            "failing_layer": "layer4_power_invariants",
+            "error_count": 5,
+            "recurrent_error_count": 5,
+            "error_category_histogram": {
+                "system_topology_violation": 5
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 2,
+                "layer2_subcat_templates": 2,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 1,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "Net 'VDD_3V3' has incompatible roles: IC1.2(buck_sw) vs U1.9(supply_vdd); IC1.2(buck_sw) vs U1.24(supply_vdd); IC1.2(buck_sw) vs U1.36(supply_vdd)",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 3,
+            "arm_index": 2,
+            "parent_arm": 0,
+            "temperature": 0.5,
+            "prompt_tokens": 9233,
+            "completion_tokens": 2919,
+            "latency_s": 56.169,
+            "has_code": true,
+            "reward": 0.4,
+            "error_type": "topology",
+            "failing_layer": "layer4_power_invariants",
+            "error_count": 5,
+            "recurrent_error_count": 5,
+            "error_category_histogram": {
+                "system_topology_violation": 5
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 2,
+                "layer2_subcat_templates": 2,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 1,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "Net 'VDD_3V3' has incompatible roles: IC1.2(buck_sw) vs U1.9(supply_vdd); IC1.2(buck_sw) vs U1.24(supply_vdd); IC1.2(buck_sw) vs U1.36(supply_vdd)",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 4,
+            "arm_index": 3,
+            "parent_arm": 2,
+            "temperature": 0.8,
+            "prompt_tokens": 12510,
+            "completion_tokens": 3146,
+            "latency_s": 60.023,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: No drivers for net GND_HS.\nERC WARNING: No pins attached to net GND_HS.",
+            "first_error_component": null,
+            "first_error_pin": null
+        }
+    ],
+    "rex_metrics": [
+        {
+            "step": 0,
+            "selected": "initial",
+            "reward": 0.4,
+            "done": false,
+            "n_arms": 2
+        },
+        {
+            "step": 1,
+            "selected": "initial",
+            "reward": 0.4,
+            "done": false,
+            "n_arms": 3
+        },
+        {
+            "step": 2,
+            "selected": "attempt_3",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 4
+        }
+    ],
+    "attempt_rewards": [
+        0.3,
+        0.4,
+        0.4,
+        0.3
+    ],
+    "attempts": 4,
+    "verification_reward": 0.4,
+    "timestamp": "2026-12-13T18:20:00"
+}

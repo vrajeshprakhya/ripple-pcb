@@ -8,3 +8,6 @@ outputs/
 
 # PCBSchemaGen harness: fetched third-party code, venv, run outputs
 benchmarks/pcbschemagen/.work/
+
+# Committed benchmark results keep their relay call logs
+!benchmarks/pcbschemagen/results/**/*.jsonl

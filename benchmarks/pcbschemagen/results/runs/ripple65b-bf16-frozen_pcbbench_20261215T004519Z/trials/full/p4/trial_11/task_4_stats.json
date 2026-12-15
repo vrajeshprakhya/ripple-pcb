@@ -1,0 +1,194 @@
+{
+    "task_id": 4,
+    "task_level": "Easy",
+    "task_category": "Sensing",
+    "model": "ripple65b-bf16-frozen",
+    "model_provider": "local_vllm",
+    "model_endpoint": "http://127.0.0.1:18080/v1",
+    "scheduler": "rex",
+    "context_mode": "uca",
+    "feedback_mode": "full",
+    "verification_mode": "v2",
+    "max_steps": 3,
+    "rex_smoothing": 1.0,
+    "rex_constant": 5.0,
+    "trial_seed": 110004,
+    "timestamp_start": "2026-12-14T16:45:27",
+    "timestamp_end": "2026-12-14T16:59:02",
+    "total_duration_seconds": 815.24,
+    "status": "FAIL",
+    "best_reward": 0.3,
+    "first_pass_attempt": null,
+    "attempts_count": 4,
+    "total_steps": 3,
+    "stage1_tokens": 5969,
+    "total_prompt_tokens": 15868,
+    "total_completion_tokens": 17489,
+    "t_llm_request": 503.6206,
+    "verification_v2_final": {
+        "passed": false,
+        "reward": 0.3,
+        "layer_error_counts": {
+            "layer1_electrical": 0,
+            "layer1b_role_matching": 0,
+            "layer2_subcat_templates": 0,
+            "layer3_topology_sigs": 0,
+            "layer4_power_invariants": 0,
+            "layer5_structural_kcl": 0
+        },
+        "detected_topologies": [],
+        "failing_layer": "erc_subprocess"
+    },
+    "attempts_detail": [
+        {
+            "attempt_idx": 1,
+            "arm_index": 0,
+            "parent_arm": null,
+            "temperature": 0.5,
+            "prompt_tokens": 1399,
+            "completion_tokens": 8192,
+            "latency_s": 243.964,
+            "has_code": false,
+            "reward": 0.0,
+            "error_type": "code_block",
+            "failing_layer": "no_code_block",
+            "error_count": 0,
+            "recurrent_error_count": 0,
+            "error_category_histogram": {},
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": null,
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 2,
+            "arm_index": 1,
+            "parent_arm": 0,
+            "temperature": 0.7,
+            "prompt_tokens": 1431,
+            "completion_tokens": 7445,
+            "latency_s": 203.78,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "Runtime Error (exit 1):\nTraceback (most recent call last):\n  File \"/tmp/tmpuysao83i/temp_topo_4_attempt2.py\", line 126, in <module>\n    r3[2]     += isn_s_iso\n                 ^^^^^^^^^\nNameError: name 'isn_s_iso' is not defined. Did you mean: 'isns_iso'?",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 3,
+            "arm_index": 2,
+            "parent_arm": 1,
+            "temperature": 0.5,
+            "prompt_tokens": 3008,
+            "completion_tokens": 909,
+            "latency_s": 27.426,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "Runtime Error (exit 1):\nTraceback (most recent call last):\n  File \"/tmp/tmpe0r408jq/temp_topo_4_attempt3.py\", line 126, in <module>\n    r3[2]     += isn_s_iso\n                 ^^^^^^^^^\nNameError: name 'isn_s_iso' is not defined. Did you mean: 'isns_iso'?",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 4,
+            "arm_index": 3,
+            "parent_arm": 2,
+            "temperature": 0.5,
+            "prompt_tokens": 4061,
+            "completion_tokens": 943,
+            "latency_s": 28.45,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "Runtime Error (exit 1):\nTraceback (most recent call last):\n  File \"/tmp/tmpjf7fairi/temp_topo_4_attempt4.py\", line 126, in <module>\n    r3[2]     += isn_s_iso\n                 ^^^^^^^^^\nNameError: name 'isn_s_iso' is not defined. Did you mean: 'isns_iso'?",
+            "first_error_component": null,
+            "first_error_pin": null
+        }
+    ],
+    "rex_metrics": [
+        {
+            "step": 0,
+            "selected": "initial",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 2
+        },
+        {
+            "step": 1,
+            "selected": "attempt_2",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 3
+        },
+        {
+            "step": 2,
+            "selected": "attempt_3",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 4
+        }
+    ],
+    "attempt_rewards": [
+        0.0,
+        0.3,
+        0.3,
+        0.3
+    ],
+    "attempts": 4,
+    "verification_reward": 0.3,
+    "timestamp": "2026-12-14T16:59:02"
+}

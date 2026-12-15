@@ -1,0 +1,156 @@
+{
+    "task_id": 33,
+    "task_level": "Easy",
+    "task_category": "DataConv",
+    "model": "ripple65b-bf16-frozen",
+    "model_provider": "local_vllm",
+    "model_endpoint": "http://127.0.0.1:18080/v1",
+    "scheduler": "rex",
+    "context_mode": "uca",
+    "feedback_mode": "full",
+    "verification_mode": "v2",
+    "max_steps": 3,
+    "rex_smoothing": 1.0,
+    "rex_constant": 5.0,
+    "trial_seed": 100033,
+    "timestamp_start": "2026-12-14T18:40:28",
+    "timestamp_end": "2026-12-14T18:45:13",
+    "total_duration_seconds": 285.12,
+    "status": "PASS",
+    "best_reward": 1.0,
+    "first_pass_attempt": 3,
+    "attempts_count": 3,
+    "total_steps": 2,
+    "stage1_tokens": 6747,
+    "total_prompt_tokens": 55119,
+    "total_completion_tokens": 4965,
+    "t_llm_request": 154.7697,
+    "verification_v2_final": {
+        "passed": true,
+        "reward": 1.0,
+        "layer_error_counts": {
+            "layer1_electrical": 0,
+            "layer1b_role_matching": 0,
+            "layer2_subcat_templates": 0,
+            "layer3_topology_sigs": 0,
+            "layer4_power_invariants": 0,
+            "layer5_structural_kcl": 0
+        },
+        "detected_topologies": [],
+        "failing_layer": null
+    },
+    "attempts_detail": [
+        {
+            "attempt_idx": 1,
+            "arm_index": 0,
+            "parent_arm": null,
+            "temperature": 0.5,
+            "prompt_tokens": 15240,
+            "completion_tokens": 3156,
+            "latency_s": 97.202,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "Runtime Error (exit 1):\nTraceback (most recent call last):\n  File \"/tmp/tmplmp6t1i7/temp_topo_33_attempt1.py\", line 92, in <module>\n    u1[1] += vin_in_f      # IN  -- driven through series resistor r1\n             ^^^^^^^^\nNameError: name 'vin_in_f' is not defined",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 2,
+            "arm_index": 1,
+            "parent_arm": 0,
+            "temperature": 0.5,
+            "prompt_tokens": 16566,
+            "completion_tokens": 573,
+            "latency_s": 17.791,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "Runtime Error (exit 1):\nTraceback (most recent call last):\n  File \"/tmp/tmpkt16gmni/temp_topo_33_attempt2.py\", line 92, in <module>\n    u1[1] += r1[2]         # IN  -- driven through series resistor r1\n             ^^\nNameError: name 'r1' is not defined. Did you mean: 'u1'?",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 3,
+            "arm_index": 2,
+            "parent_arm": 0,
+            "temperature": 0.5,
+            "prompt_tokens": 16566,
+            "completion_tokens": 1236,
+            "latency_s": 39.777,
+            "has_code": true,
+            "reward": 1.0,
+            "error_type": "none",
+            "failing_layer": null,
+            "error_count": 0,
+            "recurrent_error_count": 0,
+            "error_category_histogram": {},
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": null,
+            "first_error_component": null,
+            "first_error_pin": null
+        }
+    ],
+    "rex_metrics": [
+        {
+            "step": 0,
+            "selected": "initial",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 2
+        },
+        {
+            "step": 1,
+            "selected": "initial",
+            "reward": 1.0,
+            "done": true,
+            "n_arms": 3
+        }
+    ],
+    "attempt_rewards": [
+        0.3,
+        0.3,
+        1.0
+    ],
+    "attempts": 3,
+    "verification_reward": 1.0,
+    "timestamp": "2026-12-14T18:45:13"
+}

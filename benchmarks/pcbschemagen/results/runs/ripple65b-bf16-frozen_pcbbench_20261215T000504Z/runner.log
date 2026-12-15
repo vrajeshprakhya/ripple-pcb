@@ -1,0 +1,12 @@
+==> Submitting 930 jobs to 64 workers
+Exception in thread Thread-1 (_serve):
+Traceback (most recent call last):
+  File "~/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "~/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/ripple-pcb/benchmarks/pcbschemagen/sandbox_entry.py", line 44, in _serve
+    threading.Thread(target=_pipe, args=(client, upstream), daemon=True).start()
+  File "~/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/threading.py", line 994, in start
+    _start_new_thread(self._bootstrap, ())
+RuntimeError: can't start new thread
