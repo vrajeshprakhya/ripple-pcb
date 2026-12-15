@@ -103,22 +103,54 @@ near the ceiling, a task-level bootstrap gives a very narrow interval.
   are a lower bound: at most 10 more passes, which is at most +1.1 points on All Pass@1.
 - Hardest tasks: 49, 55 and 62 passed 0 of 15; 18, 19, 20 and 21 passed at most 4 of 15.
 
-### Pending: frozen Ripple 65B (first run void)
+### Frozen Ripple 65B: completed 2026-12-15, uncapped
 
-bf16 on Modal (plain endpoint, no speculative decoding). No valid result yet: the first full run
-(2026-12-14 02:44 UTC, Mac Studio VM, run dir `ripple65b-bf16-frozen_pcbbench_20261214T024442Z`)
-is void.
+bf16 on Modal (plain endpoint, no speculative decoding): 2x H200, tensor parallel 2, sglang,
+`--reasoning-parser ripple`, 32k context, no thinking budget. The harness and the paper's protocol are
+unchanged, including `max_tokens` 8192 for design calls and 4096 for Stage-1.
 
-- At 04:19:54 UTC the Modal workspace was disabled. Every later call (3,232) got HTTP 404
-  "workspace ... is disabled". The runner kept going and scored those trials as failures, so its
-  scores.md (Pass@1 19.6) measures the outage, not the model. Do not quote it.
-- Before the cutoff, 1,013 calls were answered, but 666 of them hit the 8,192-token max_tokens
-  limit and 632 were empty. So the early trials are not a clean partial result either. The output
-  limit and the empty answers need explaining before a rerun.
-- The runner does not stop when an endpoint keeps failing. Until it does, watch a long run's
-  relay log, or a dead endpoint turns into a full set of failed trials.
+| PCBBench | Tasks | Trials | Pass@1 (95% CI) | Pass@5 (95% CI) | Gemma-4-31B Pass@1 / Pass@5 |
+|---|---|---|---|---|---|
+| Easy | 17 | 255 | 83.9 (72.5-94.5) | 99.3 (98.2-100.0) | 98.4 / 100.0 |
+| Medium | 28 | 420 | 81.2 (68.6-92.1) | 90.0 (78.6-99.6) | 94.0 / 99.4 |
+| Hard | 17 | 255 | 12.2 (2.0-24.7) | 23.4 (5.9-42.9) | 44.7 / 72.2 |
+| All | 62 | 930 | 63.0 (52.6-73.5) | 74.3 (63.7-84.4) | 81.7 / 92.1 |
 
-The command (16 parallel requests suits a 7.7 GB machine; 32 risks running out of memory):
+**Most of Ripple's failures are cut-offs, not wrong designs.** With the reasoning parser, its hidden
+reasoning goes to `reasoning_content`, and the runner reads only `content`. When the reasoning uses
+the whole budget, the call ends with `finish_reason=length` and an empty answer, which the verifier
+scores as "no code block". These are design attempts that hit 8,192 tokens with no code:
+
+| Tier | Design attempts | Cut off, no code |
+|---|---|---|
+| Easy | 495 | 216 (44%) |
+| Medium | 939 | 460 (49%) |
+| Hard | 987 | 913 (93%) |
+
+Stage-1 component selection (4,096 tokens) is cut off too. An empty Stage-1 answer falls back to the
+full catalog. So this row measures Ripple under the paper's token budget, not its design ability
+with room to finish. A server-side thinking budget would measure that instead, as a disclosed
+deviation.
+
+- Relay: 3,351 calls, none failed or retried. 2,132 hit max_tokens and 2,008 were empty, so the audit
+  says "not infrastructure clean" for that reason alone. All verifier files hash the same before and
+  after.
+- Two launches, merged by `summarize.py`: tasks 1-4 from `...20261215T004519Z`, tasks 5-65 from
+  `...20261215T013840Z`, on the same server and settings. Every other Ripple run in
+  [`results/`](results/README.md) is invalid or aborted, and that index says why.
+- **The first full run is void.** `...20261214T024442Z` scored Pass@1 19.6, but at 04:19:54 UTC the
+  Modal workspace was disabled and 3,232 later calls got HTTP 404. The runner scored them as failed
+  designs; it now aborts instead. The cause was a $20 workspace spend limit. Raise it before a long
+  run: this run cost about $137 at about $11.6/h per container.
+- Run conditions to disclose:
+  - 64 parallel trials on up to 4 containers. Each trial runs as the paper specifies; only the
+    scheduling differs.
+  - `--mem-gb 8`, because 64 runner threads need more than the default 4 GB address space.
+  - Harness fixes that change no trial: the relay and `run.py` abort on a dead endpoint, and the
+    sandbox bridge is a single selector thread.
+
+The command, from the Lima VM (10 vCPU, 32 GiB). Use 16 parallel requests on a 7.7 GB machine; 32
+risks running out of memory there.
 
 ```bash
 (cd ~/ripple_lora && .venv/bin/modal deploy ripple_serve.py)
@@ -126,13 +158,13 @@ python3 benchmarks/pcbschemagen/run.py --suite pcbbench --label ripple65b-bf16-f
     --model ripple-base \
     --base-url https://vrajeshprakhya--ripple-serve-serve-base-h200.us-east.modal.run/v1 \
     --key-file ~/.ripple_modal_key --key-env RIPPLE_MODAL_KEY_UNSET \
-    --trials 15 --parallel-threads 16 --budget-usd 0 --timeout-hours 14
-(cd ~/ripple_lora && .venv/bin/modal app stop ripple-serve --yes)   # afterwards
+    --trials 15 --parallel-threads 64 --mem-gb 8 --budget-usd 0 --timeout-hours 24
 ```
 
-The first call waits for a cold start (about 2.5 minutes observed). The runner gives up on a call
-after about 30 minutes, so a slower cold start would score as model failures: warm the endpoint
-first with one request to `/v1/models`.
+The app scales to zero by itself (`scaledown_window` 300 s); `modal app stop ripple-serve`
+undeploys it. The first call waits for a cold start (2.5-3.5 minutes observed). The runner gives up
+on a call after about 30 minutes, so a slower cold start would score as model failures: warm the
+endpoint first with one request to `/v1/models`.
 
 ### Ripple findings so far
 
@@ -180,6 +212,11 @@ flags:
 - calls OpenRouter served from a provider outside the requested order;
 - verifier files that changed during the run.
 
+A run stopped because the endpoint or the sandbox bridge failed is marked `aborted` in `meta.json`
+and is not scored: the relay aborts after 8 consecutive failed calls or more than half of the last
+50, and `run.py` aborts on a bridge failure or 8 "API Error" lines in the trial logs within 10
+minutes (thresholds are flags on `run.py`). An aborted run cannot be resumed; start a fresh one.
+
 ## Acceptance gate
 
 Before any Ripple number is reported, reproduce a published row with this harness. Gemma-4-31B on
@@ -208,6 +245,11 @@ harness, endpoint or settings differ from the paper's, and must be explained fir
   91.9, 47.1. 83 calls, none failed, $0.062 ($0.0023 per trial). Calls went to ten providers
   quoting fp4 to bf16, so the full reproduction pins one bf16 provider. Three tasks per tier: a
   sanity check, not the acceptance gate.
+
+## All runs
+
+Every run of this harness, including invalid and aborted ones, is in
+[`results/`](results/README.md), with its scores, relay call log and per-trial verifier outcomes.
 
 Do not train on PCBBench or Open-Schematics-Eval tasks, their reference boards, generated designs
 from these runs, or the fixtures here.

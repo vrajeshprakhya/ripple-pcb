@@ -1,0 +1,329 @@
+{
+  "label": "gemma4-31b-bf16-full",
+  "suite": "pcbbench",
+  "upstream_model": "google/gemma-4-31b-it",
+  "pcbschemagen_commit": "a4bf0b6925479c9ebe3b6e334315e7fc5dc38809",
+  "temperature": "runner default (0.5)",
+  "summary_csv": "/home/vraje/ripple-pcb/benchmarks/pcbschemagen/.work/runs/gemma4-31b-bf16-full_pcbbench_20261207T073251Z/ws/task/feedback_runs/gemma4-31b-bf16-full_auto_20261207_073251/summary.csv",
+  "runs": [
+    "/home/vraje/ripple-pcb/benchmarks/pcbschemagen/.work/runs/gemma4-31b-bf16-full_pcbbench_20261207T073251Z"
+  ],
+  "tiers": {
+    "Easy": {
+      "tasks": 17,
+      "trials": 255,
+      "pass@1": 98.43137254901961,
+      "pass@1_ci95": [
+        95.29411764705881,
+        100.0
+      ],
+      "pass@5": 100.0,
+      "pass@5_ci95": [
+        100.0,
+        100.0
+      ]
+    },
+    "All": {
+      "tasks": 47,
+      "trials": 705,
+      "pass@1": 87.5177304964539,
+      "pass@1_ci95": [
+        79.14893617021276,
+        94.46808510638297
+      ],
+      "pass@5": 96.27535584982392,
+      "pass@5_ci95": [
+        92.37783493102641,
+        99.16679065615236
+      ]
+    },
+    "Medium": {
+      "tasks": 23,
+      "trials": 345,
+      "pass@1": 94.4927536231884,
+      "pass@1_ci95": [
+        86.95652173913044,
+        99.1304347826087
+      ],
+      "pass@5": 99.33110367892978,
+      "pass@5_ci95": [
+        97.99331103678931,
+        100.0
+      ]
+    },
+    "Hard": {
+      "tasks": 7,
+      "trials": 105,
+      "pass@1": 38.09523809523809,
+      "pass@1_ci95": [
+        18.095238095238095,
+        61.9047619047619
+      ],
+      "pass@5": 77.18947718947719,
+      "pass@5_ci95": [
+        59.18367346938776,
+        92.83573569287856
+      ]
+    }
+  },
+  "trial_status": {
+    "PASS": 617,
+    "FAIL": 88
+  },
+  "relay": {
+    "calls": 1955,
+    "ok": 1955,
+    "failed": 0,
+    "retried": 9,
+    "cost_usd": 1.317873,
+    "uncosted_calls": 0,
+    "providers": {
+      "OpenInference": 1955
+    },
+    "finish_length": 0,
+    "empty_content": 0,
+    "prompt_tokens": 6564586,
+    "completion_tokens": 1945335
+  },
+  "infra_clean": false,
+  "problems": [
+    "15 of 62 tasks have fewer than 15 finished trials (run.py --resume /home/vraje/ripple-pcb/benchmarks/pcbschemagen/.work/runs/gemma4-31b-bf16-full_pcbbench_20261207T073251Z to finish them): [49, 50, 51, 52, 54, 55, 56, 57, 58, 59, 60, 61, 62, 64, 65]"
+  ],
+  "per_task": {
+    "1": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "2": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "3": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "4": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "5": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "6": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "7": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "8": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "9": {
+      "n": 15,
+      "c": 13,
+      "tier": "Medium"
+    },
+    "10": {
+      "n": 15,
+      "c": 13,
+      "tier": "Medium"
+    },
+    "11": {
+      "n": 15,
+      "c": 12,
+      "tier": "Medium"
+    },
+    "12": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "13": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "14": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "15": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "16": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "17": {
+      "n": 15,
+      "c": 14,
+      "tier": "Hard"
+    },
+    "18": {
+      "n": 15,
+      "c": 4,
+      "tier": "Hard"
+    },
+    "19": {
+      "n": 15,
+      "c": 3,
+      "tier": "Hard"
+    },
+    "20": {
+      "n": 15,
+      "c": 1,
+      "tier": "Hard"
+    },
+    "21": {
+      "n": 15,
+      "c": 2,
+      "tier": "Hard"
+    },
+    "22": {
+      "n": 15,
+      "c": 11,
+      "tier": "Hard"
+    },
+    "23": {
+      "n": 15,
+      "c": 5,
+      "tier": "Hard"
+    },
+    "24": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "25": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "26": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "27": {
+      "n": 15,
+      "c": 11,
+      "tier": "Easy"
+    },
+    "28": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "29": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "30": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "31": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "32": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "33": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "34": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "35": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "36": {
+      "n": 15,
+      "c": 14,
+      "tier": "Medium"
+    },
+    "37": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "38": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "39": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "40": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "41": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "42": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "43": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "44": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "45": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "46": {
+      "n": 15,
+      "c": 15,
+      "tier": "Medium"
+    },
+    "47": {
+      "n": 15,
+      "c": 4,
+      "tier": "Medium"
+    }
+  }
+}

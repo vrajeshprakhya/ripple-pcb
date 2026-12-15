@@ -1,0 +1,202 @@
+{
+    "task_id": 50,
+    "task_level": "Hard",
+    "task_category": "Motor-System",
+    "model": "gemma4-31b-bf16-full",
+    "model_provider": "local_vllm",
+    "model_endpoint": "http://127.0.0.1:18080/v1",
+    "scheduler": "rex",
+    "context_mode": "uca",
+    "feedback_mode": "full",
+    "verification_mode": "v2",
+    "max_steps": 3,
+    "rex_smoothing": 1.0,
+    "rex_constant": 5.0,
+    "trial_seed": 40050,
+    "timestamp_start": "2026-12-13T17:19:19",
+    "timestamp_end": "2026-12-13T17:23:33",
+    "total_duration_seconds": 253.97,
+    "status": "FAIL",
+    "best_reward": 0.4,
+    "first_pass_attempt": null,
+    "attempts_count": 4,
+    "total_steps": 3,
+    "stage1_tokens": 3178,
+    "total_prompt_tokens": 30794,
+    "total_completion_tokens": 10609,
+    "t_llm_request": 240.673,
+    "verification_v2_final": {
+        "passed": false,
+        "reward": 0.4,
+        "layer_error_counts": {
+            "layer1_electrical": 0,
+            "layer1b_role_matching": 0,
+            "layer2_subcat_templates": 6,
+            "layer3_topology_sigs": 0,
+            "layer4_power_invariants": 9,
+            "layer5_structural_kcl": 0
+        },
+        "detected_topologies": [
+            "half_bridge",
+            "three_phase_inverter"
+        ],
+        "failing_layer": "layer4_power_invariants"
+    },
+    "attempts_detail": [
+        {
+            "attempt_idx": 1,
+            "arm_index": 0,
+            "parent_arm": null,
+            "temperature": 0.5,
+            "prompt_tokens": 4396,
+            "completion_tokens": 2453,
+            "latency_s": 57.552,
+            "has_code": true,
+            "reward": 0.4,
+            "error_type": "topology",
+            "failing_layer": "layer4_power_invariants",
+            "error_count": 15,
+            "recurrent_error_count": 15,
+            "error_category_histogram": {
+                "system_topology_violation": 15
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 6,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 9,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [
+                "half_bridge",
+                "three_phase_inverter"
+            ],
+            "first_error_message": "U1 (STM32F103C8T6): missing decoupling on supply_vdd (found 1, need 2)",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 2,
+            "arm_index": 1,
+            "parent_arm": 0,
+            "temperature": 0.8,
+            "prompt_tokens": 7740,
+            "completion_tokens": 2457,
+            "latency_s": 46.924,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: No drivers for net VSW_A3.\nERC WARNING: No drivers for net VSW_B3.\nERC WARNING: No drivers for net VSW_C.\nERC WARNING: No pins attached to net VSW_A3.\nERC WARNING: No pins attached to net VSW_B3.\nERC WARNING: No pins attached to net VSW_C.",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 3,
+            "arm_index": 2,
+            "parent_arm": 0,
+            "temperature": 0.8,
+            "prompt_tokens": 7740,
+            "completion_tokens": 3140,
+            "latency_s": 84.265,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: Unconnected pin: PASSIVE pin 5/~ of INA240A1/U2.\nERC WARNING: Unconnected pin: PASSIVE pin 5/~ of INA240A1/U3.",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 4,
+            "arm_index": 3,
+            "parent_arm": 0,
+            "temperature": 0.8,
+            "prompt_tokens": 7740,
+            "completion_tokens": 2559,
+            "latency_s": 51.932,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: No drivers for net VSW_C3.\nERC WARNING: No pins attached to net VSW_C3.",
+            "first_error_component": null,
+            "first_error_pin": null
+        }
+    ],
+    "rex_metrics": [
+        {
+            "step": 0,
+            "selected": "initial",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 2
+        },
+        {
+            "step": 1,
+            "selected": "initial",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 3
+        },
+        {
+            "step": 2,
+            "selected": "initial",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 4
+        }
+    ],
+    "attempt_rewards": [
+        0.4,
+        0.3,
+        0.3,
+        0.3
+    ],
+    "attempts": 4,
+    "verification_reward": 0.4,
+    "timestamp": "2026-12-13T17:23:33"
+}

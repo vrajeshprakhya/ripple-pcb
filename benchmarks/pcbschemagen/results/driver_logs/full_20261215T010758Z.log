@@ -1,0 +1,8 @@
+full start 2026-12-15T01:07:58Z  branch abort-dead-endpoint 103b2ab
+  warm attempt 1: HTTP 200 at 01:07:59Z
+warm done 2026-12-15T01:07:59Z
+resuming ripple65b-bf16-frozen_pcbbench_20261215T004519Z: rerunning 58 unfinished tasks from scratch: 5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,49,50,51,52,54,55,56,57,58,59,60,61,62,64,65
+run dir: ~/ripple-pcb/benchmarks/pcbschemagen/.work/runs/ripple65b-bf16-frozen_pcbbench_20261215T010759Z
+runner exit -15 after 245s
+ABORTED, NOT SCORED: 8 consecutive failed calls; last error: HTTP 404: b'modal-http: workspace ac-cOFkZaK2VAyK4wvTBvUHlx is disabled\n'. The run directory is kept for diagnosis; start a fresh run once the endpoint is healthy.
+full end rc=3 2026-12-15T01:12:04Z

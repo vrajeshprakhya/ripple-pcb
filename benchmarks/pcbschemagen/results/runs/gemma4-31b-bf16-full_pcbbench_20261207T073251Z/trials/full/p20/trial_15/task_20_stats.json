@@ -1,0 +1,196 @@
+{
+    "task_id": 20,
+    "task_level": "Hard",
+    "task_category": "DC-DC",
+    "model": "gemma4-31b-bf16-full",
+    "model_provider": "local_vllm",
+    "model_endpoint": "http://127.0.0.1:18080/v1",
+    "scheduler": "rex",
+    "context_mode": "uca",
+    "feedback_mode": "full",
+    "verification_mode": "v2",
+    "max_steps": 3,
+    "rex_smoothing": 1.0,
+    "rex_constant": 5.0,
+    "trial_seed": 150020,
+    "timestamp_start": "2026-12-07T00:22:53",
+    "timestamp_end": "2026-12-07T00:26:15",
+    "total_duration_seconds": 202.73,
+    "status": "FAIL",
+    "best_reward": 0.3,
+    "first_pass_attempt": null,
+    "attempts_count": 4,
+    "total_steps": 3,
+    "stage1_tokens": 3199,
+    "total_prompt_tokens": 35425,
+    "total_completion_tokens": 13465,
+    "t_llm_request": 187.0406,
+    "verification_v2_final": {
+        "passed": false,
+        "reward": 0.3,
+        "layer_error_counts": {
+            "layer1_electrical": 0,
+            "layer1b_role_matching": 0,
+            "layer2_subcat_templates": 0,
+            "layer3_topology_sigs": 0,
+            "layer4_power_invariants": 0,
+            "layer5_structural_kcl": 0
+        },
+        "detected_topologies": [],
+        "failing_layer": "erc_subprocess"
+    },
+    "attempts_detail": [
+        {
+            "attempt_idx": 1,
+            "arm_index": 0,
+            "parent_arm": null,
+            "temperature": 0.5,
+            "prompt_tokens": 3341,
+            "completion_tokens": 3734,
+            "latency_s": 49.847,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: Unconnected pin: PASSIVE pin 1/+VIN of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 1/AIN of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 1/G of IMW65R015M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC11.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC15.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC17.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC19.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC21.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC5.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC7.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC9.\nERC WARNING: Unconnected pin: PASSIVE pin 10/IN+ of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 11/IN- of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 12/RDY of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 13/~{FLT} of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 14/~{RST}/EN of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 15/VCC of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 16/APWM of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/-VIN of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC11.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC15.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC17.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC19.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC21.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC5.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC7.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC9.\nERC WARNING: Unconnected pin: PASSIVE pin 2/D of IMW65R015M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/OC of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 3/COM of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 3/S of IMW65R015M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 4/FB of TPS54302/IC2.\nERC WARNING: Unconnected pin: PASSIVE pin 4/OUTH of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 5/-VOUT of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 5/VDD of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 6/0V of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 6/BOOT of TPS54302/IC2.\nERC WARNING: Unconnected pin: PASSIVE pin 6/OUTL of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 7/+VOUT of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 7/CLMPI of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 8/VEE of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 9/GND of UCC21710/IC1.",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 2,
+            "arm_index": 1,
+            "parent_arm": 0,
+            "temperature": 0.5,
+            "prompt_tokens": 8233,
+            "completion_tokens": 2920,
+            "latency_s": 40.8,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: Unconnected pin: PASSIVE pin 1/+VIN of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 1/AIN of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 1/G of IMW65R015M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC11.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC15.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC17.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC19.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC21.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC5.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC7.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC9.\nERC WARNING: Unconnected pin: PASSIVE pin 1/~ of C/C3.\nERC WARNING: Unconnected pin: PASSIVE pin 1/~ of C/C5.\nERC WARNING: Unconnected pin: PASSIVE pin 1/~ of C/C7.\nERC WARNING: Unconnected pin: PASSIVE pin 1/~ of C/C9.\nERC WARNING: Unconnected pin: PASSIVE pin 10/IN+ of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 11/IN- of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 12/RDY of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 13/~{FLT} of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 14/~{RST}/EN of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 15/VCC of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 16/APWM of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/-VIN of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC11.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC15.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC17.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC19.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC21.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC5.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC7.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC9.\nERC WARNING: Unconnected pin: PASSIVE pin 2/D of IMW65R015M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/OC of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/~ of C/C2.\nERC WARNING: Unconnected pin: PASSIVE pin 2/~ of C/C4.\nERC WARNING: Unconnected pin: PASSIVE pin 2/~ of C/C6.\nERC WARNING: Unconnected pin: PASSIVE pin 2/~ of C/C8.\nERC WARNING: Unconnected pin: PASSIVE pin 3/COM of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 3/S of IMW65R015M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 4/OUTH of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 5/-VOUT of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 5/VDD of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 6/0V of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 6/OUTL of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 7/+VOUT of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 7/CLMPI of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 8/VEE of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 9/GND of UCC21710/IC1.",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 3,
+            "arm_index": 2,
+            "parent_arm": 1,
+            "temperature": 0.5,
+            "prompt_tokens": 12419,
+            "completion_tokens": 3343,
+            "latency_s": 50.052,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: Unconnected pin: PASSIVE pin 1/+VIN of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 1/AIN of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 1/G of IMW65R015M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC11.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC15.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC17.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC19.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC21.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC5.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC7.\nERC WARNING: Unconnected pin: PASSIVE pin 1/K of D/IC9.\nERC WARNING: Unconnected pin: PASSIVE pin 1/~ of C/C3.\nERC WARNING: Unconnected pin: PASSIVE pin 1/~ of C/C5.\nERC WARNING: Unconnected pin: PASSIVE pin 1/~ of C/C7.\nERC WARNING: Unconnected pin: PASSIVE pin 1/~ of C/C9.\nERC WARNING: Unconnected pin: PASSIVE pin 10/IN+ of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 11/IN- of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 12/RDY of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 13/~{FLT} of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 14/~{RST}/EN of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 15/VCC of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 16/APWM of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/-VIN of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC11.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC15.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC17.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC19.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC21.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC5.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC7.\nERC WARNING: Unconnected pin: PASSIVE pin 2/A of D/IC9.\nERC WARNING: Unconnected pin: PASSIVE pin 2/D of IMW65R015M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/OC of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/~ of C/C2.\nERC WARNING: Unconnected pin: PASSIVE pin 2/~ of C/C4.\nERC WARNING: Unconnected pin: PASSIVE pin 2/~ of C/C6.\nERC WARNING: Unconnected pin: PASSIVE pin 2/~ of C/C8.\nERC WARNING: Unconnected pin: PASSIVE pin 3/COM of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 3/S of IMW65R015M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 4/OUTH of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 5/-VOUT of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 5/VDD of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 6/0V of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 6/OUTL of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 7/+VOUT of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 7/CLMPI of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 8/VEE of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 9/GND of UCC21710/IC1.",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 4,
+            "arm_index": 3,
+            "parent_arm": 0,
+            "temperature": 0.5,
+            "prompt_tokens": 8233,
+            "completion_tokens": 3468,
+            "latency_s": 46.342,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: Unconnected pin: PASSIVE pin 1/+VIN of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 1/AIN of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 1/G of IMW65R015M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 10/IN+ of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 11/IN- of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 12/RDY of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 13/~{FLT} of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 14/~{RST}/EN of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 15/VCC of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 16/APWM of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/-VIN of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/D of IMW65R015M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/OC of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 3/COM of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 3/S of IMW65R015M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 4/OUTH of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 5/-VOUT of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 5/VDD of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 6/0V of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 6/OUTL of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 7/+VOUT of MGJ2D121505SC/PS1.\nERC WARNING: Unconnected pin: PASSIVE pin 7/CLMPI of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 8/VEE of UCC21710/IC1.\nERC WARNING: Unconnected pin: PASSIVE pin 9/GND of UCC21710/IC1.",
+            "first_error_component": null,
+            "first_error_pin": null
+        }
+    ],
+    "rex_metrics": [
+        {
+            "step": 0,
+            "selected": "initial",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 2
+        },
+        {
+            "step": 1,
+            "selected": "attempt_2",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 3
+        },
+        {
+            "step": 2,
+            "selected": "initial",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 4
+        }
+    ],
+    "attempt_rewards": [
+        0.3,
+        0.3,
+        0.3,
+        0.3
+    ],
+    "attempts": 4,
+    "verification_reward": 0.3,
+    "timestamp": "2026-12-07T00:26:15"
+}

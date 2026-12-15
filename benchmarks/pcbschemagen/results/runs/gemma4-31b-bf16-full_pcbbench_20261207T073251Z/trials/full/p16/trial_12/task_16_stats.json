@@ -1,0 +1,118 @@
+{
+    "task_id": 16,
+    "task_level": "Medium",
+    "task_category": "Driver",
+    "model": "gemma4-31b-bf16-full",
+    "model_provider": "local_vllm",
+    "model_endpoint": "http://127.0.0.1:18080/v1",
+    "scheduler": "rex",
+    "context_mode": "uca",
+    "feedback_mode": "full",
+    "verification_mode": "v2",
+    "max_steps": 3,
+    "rex_smoothing": 1.0,
+    "rex_constant": 5.0,
+    "trial_seed": 120016,
+    "timestamp_start": "2026-12-07T00:00:08",
+    "timestamp_end": "2026-12-07T00:01:01",
+    "total_duration_seconds": 52.17,
+    "status": "PASS",
+    "best_reward": 1.0,
+    "first_pass_attempt": 2,
+    "attempts_count": 2,
+    "total_steps": 1,
+    "stage1_tokens": 3103,
+    "total_prompt_tokens": 9256,
+    "total_completion_tokens": 2317,
+    "t_llm_request": 34.1346,
+    "verification_v2_final": {
+        "passed": true,
+        "reward": 1.0,
+        "layer_error_counts": {
+            "layer1_electrical": 0,
+            "layer1b_role_matching": 0,
+            "layer2_subcat_templates": 0,
+            "layer3_topology_sigs": 0,
+            "layer4_power_invariants": 0,
+            "layer5_structural_kcl": 0
+        },
+        "detected_topologies": [],
+        "failing_layer": null
+    },
+    "attempts_detail": [
+        {
+            "attempt_idx": 1,
+            "arm_index": 0,
+            "parent_arm": null,
+            "temperature": 0.5,
+            "prompt_tokens": 2295,
+            "completion_tokens": 1436,
+            "latency_s": 20.021,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: No drivers for net OUT_H_INT.\nERC WARNING: No drivers for net OUT_L_INT.\nERC WARNING: No pins attached to net OUT_H_INT.\nERC WARNING: No pins attached to net OUT_L_INT.",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 2,
+            "arm_index": 1,
+            "parent_arm": 0,
+            "temperature": 0.5,
+            "prompt_tokens": 3858,
+            "completion_tokens": 881,
+            "latency_s": 14.113,
+            "has_code": true,
+            "reward": 1.0,
+            "error_type": "none",
+            "failing_layer": null,
+            "error_count": 0,
+            "recurrent_error_count": 0,
+            "error_category_histogram": {},
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": null,
+            "first_error_component": null,
+            "first_error_pin": null
+        }
+    ],
+    "rex_metrics": [
+        {
+            "step": 0,
+            "selected": "initial",
+            "reward": 1.0,
+            "done": true,
+            "n_arms": 2
+        }
+    ],
+    "attempt_rewards": [
+        0.3,
+        1.0
+    ],
+    "attempts": 2,
+    "verification_reward": 1.0,
+    "timestamp": "2026-12-07T00:01:01"
+}

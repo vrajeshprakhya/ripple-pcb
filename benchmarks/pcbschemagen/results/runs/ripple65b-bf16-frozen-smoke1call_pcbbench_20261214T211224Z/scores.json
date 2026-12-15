@@ -1,0 +1,119 @@
+{
+  "label": "ripple65b-bf16-frozen-smoke1call",
+  "suite": "pcbbench",
+  "upstream_model": "ripple-base",
+  "pcbschemagen_commit": "a4bf0b6925479c9ebe3b6e334315e7fc5dc38809",
+  "temperature": "runner default (0.5)",
+  "summary_csv": "~/ripple-pcb/benchmarks/pcbschemagen/.work/runs/ripple65b-bf16-frozen-smoke1call_pcbbench_20261214T211224Z/ws/task/feedback_runs/ripple65b-bf16-frozen-smoke1call_auto_20261214_211224/summary.csv",
+  "runs": [
+    "~/ripple-pcb/benchmarks/pcbschemagen/.work/runs/ripple65b-bf16-frozen-smoke1call_pcbbench_20261214T211224Z"
+  ],
+  "tiers": {
+    "Easy": {
+      "tasks": 2,
+      "trials": 6,
+      "pass@1": 50.0,
+      "pass@1_ci95": [
+        0.0,
+        100.0
+      ],
+      "pass@5": 50.0,
+      "pass@5_ci95": [
+        0.0,
+        100.0
+      ]
+    },
+    "All": {
+      "tasks": 5,
+      "trials": 15,
+      "pass@1": 26.666666666666664,
+      "pass@1_ci95": [
+        0.0,
+        66.66666666666667
+      ],
+      "pass@5": 40.0,
+      "pass@5_ci95": [
+        0.0,
+        80.0
+      ]
+    },
+    "Medium": {
+      "tasks": 2,
+      "trials": 6,
+      "pass@1": 16.666666666666664,
+      "pass@1_ci95": [
+        0.0,
+        33.33333333333333
+      ],
+      "pass@5": 50.0,
+      "pass@5_ci95": [
+        0.0,
+        100.0
+      ]
+    },
+    "Hard": {
+      "tasks": 1,
+      "trials": 3,
+      "pass@1": 0.0,
+      "pass@1_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass@5": 0.0,
+      "pass@5_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "trial_status": {
+    "PASS": 4,
+    "FAIL": 11
+  },
+  "relay": {
+    "calls": 30,
+    "ok": 30,
+    "failed": 0,
+    "retried": 0,
+    "cost_usd": 0,
+    "uncosted_calls": 30,
+    "providers": {
+      "null": 30
+    },
+    "finish_length": 19,
+    "empty_content": 18,
+    "prompt_tokens": 200061,
+    "completion_tokens": 149290
+  },
+  "infra_clean": false,
+  "problems": [
+    "19 answers hit max_tokens (benchmark sets 8192)"
+  ],
+  "per_task": {
+    "2": {
+      "n": 3,
+      "c": 0,
+      "tier": "Easy"
+    },
+    "5": {
+      "n": 3,
+      "c": 3,
+      "tier": "Easy"
+    },
+    "9": {
+      "n": 3,
+      "c": 1,
+      "tier": "Medium"
+    },
+    "13": {
+      "n": 3,
+      "c": 0,
+      "tier": "Medium"
+    },
+    "17": {
+      "n": 3,
+      "c": 0,
+      "tier": "Hard"
+    }
+  }
+}

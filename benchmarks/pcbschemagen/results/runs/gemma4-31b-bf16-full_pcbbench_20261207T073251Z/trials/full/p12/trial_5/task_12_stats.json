@@ -1,0 +1,91 @@
+{
+    "task_id": 12,
+    "task_level": "Medium",
+    "task_category": "PowerStage",
+    "model": "gemma4-31b-bf16-full",
+    "model_provider": "local_vllm",
+    "model_endpoint": "http://127.0.0.1:18080/v1",
+    "scheduler": "rex",
+    "context_mode": "uca",
+    "feedback_mode": "full",
+    "verification_mode": "v2",
+    "max_steps": 3,
+    "rex_smoothing": 1.0,
+    "rex_constant": 5.0,
+    "trial_seed": 50012,
+    "timestamp_start": "2026-12-06T23:53:51",
+    "timestamp_end": "2026-12-06T23:54:16",
+    "total_duration_seconds": 24.79,
+    "status": "PASS",
+    "best_reward": 1.0,
+    "first_pass_attempt": 1,
+    "attempts_count": 1,
+    "total_steps": 0,
+    "stage1_tokens": 3044,
+    "total_prompt_tokens": 4807,
+    "total_completion_tokens": 810,
+    "t_llm_request": 10.8101,
+    "verification_v2_final": {
+        "passed": true,
+        "reward": 1.0,
+        "layer_error_counts": {
+            "layer1_electrical": 0,
+            "layer1b_role_matching": 0,
+            "layer2_subcat_templates": 0,
+            "layer3_topology_sigs": 0,
+            "layer4_power_invariants": 0,
+            "layer5_structural_kcl": 0
+        },
+        "detected_topologies": [
+            "half_bridge"
+        ],
+        "failing_layer": null
+    },
+    "attempts_detail": [
+        {
+            "attempt_idx": 1,
+            "arm_index": 0,
+            "parent_arm": null,
+            "temperature": 0.5,
+            "prompt_tokens": 1763,
+            "completion_tokens": 810,
+            "latency_s": 10.81,
+            "has_code": true,
+            "reward": 1.0,
+            "error_type": "none",
+            "failing_layer": null,
+            "error_count": 0,
+            "recurrent_error_count": 0,
+            "error_category_histogram": {},
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [
+                "half_bridge"
+            ],
+            "first_error_message": null,
+            "first_error_component": null,
+            "first_error_pin": null
+        }
+    ],
+    "rex_metrics": [
+        {
+            "step": 0,
+            "selected": "initial",
+            "reward": 1.0,
+            "done": true,
+            "n_arms": 1
+        }
+    ],
+    "attempt_rewards": [
+        1.0
+    ],
+    "attempts": 1,
+    "verification_reward": 1.0,
+    "timestamp": "2026-12-06T23:54:16"
+}

@@ -1,0 +1,156 @@
+{
+    "task_id": 19,
+    "task_level": "Hard",
+    "task_category": "DC-DC",
+    "model": "gemma4-31b-bf16-full",
+    "model_provider": "local_vllm",
+    "model_endpoint": "http://127.0.0.1:18080/v1",
+    "scheduler": "rex",
+    "context_mode": "uca",
+    "feedback_mode": "full",
+    "verification_mode": "v2",
+    "max_steps": 3,
+    "rex_smoothing": 1.0,
+    "rex_constant": 5.0,
+    "trial_seed": 90019,
+    "timestamp_start": "2026-12-07T00:13:21",
+    "timestamp_end": "2026-12-07T00:15:10",
+    "total_duration_seconds": 109.49,
+    "status": "PASS",
+    "best_reward": 1.0,
+    "first_pass_attempt": 3,
+    "attempts_count": 3,
+    "total_steps": 2,
+    "stage1_tokens": 3132,
+    "total_prompt_tokens": 17619,
+    "total_completion_tokens": 7468,
+    "t_llm_request": 99.243,
+    "verification_v2_final": {
+        "passed": true,
+        "reward": 1.0,
+        "layer_error_counts": {
+            "layer1_electrical": 0,
+            "layer1b_role_matching": 0,
+            "layer2_subcat_templates": 0,
+            "layer3_topology_sigs": 0,
+            "layer4_power_invariants": 0,
+            "layer5_structural_kcl": 0
+        },
+        "detected_topologies": [],
+        "failing_layer": null
+    },
+    "attempts_detail": [
+        {
+            "attempt_idx": 1,
+            "arm_index": 0,
+            "parent_arm": null,
+            "temperature": 0.5,
+            "prompt_tokens": 2991,
+            "completion_tokens": 2476,
+            "latency_s": 33.442,
+            "has_code": true,
+            "reward": 0.5,
+            "error_type": "topology",
+            "failing_layer": "layer1b_role_matching",
+            "error_count": 3,
+            "recurrent_error_count": 3,
+            "error_category_histogram": {
+                "system_topology_violation": 3
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 2,
+                "layer2_subcat_templates": 1,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "Net 'VCC_PRI' has incompatible roles: IC1.2(buck_sw) vs PS1.1(primary_vdd); IC1.2(buck_sw) vs PS2.1(primary_vdd); IC1.2(buck_sw) vs IC2.15(supply_vdd)",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 2,
+            "arm_index": 1,
+            "parent_arm": 0,
+            "temperature": 0.4,
+            "prompt_tokens": 5748,
+            "completion_tokens": 2466,
+            "latency_s": 32.275,
+            "has_code": true,
+            "reward": 0.5,
+            "error_type": "topology",
+            "failing_layer": "layer1b_role_matching",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "system_topology_violation": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 1,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "Net 'VCC_PRI' has incompatible roles: IC1.2(buck_sw) vs PS1.1(primary_vdd); IC1.2(buck_sw) vs PS2.1(primary_vdd); IC1.2(buck_sw) vs IC2.15(supply_vdd)",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 3,
+            "arm_index": 2,
+            "parent_arm": 0,
+            "temperature": 0.4,
+            "prompt_tokens": 5748,
+            "completion_tokens": 2526,
+            "latency_s": 33.526,
+            "has_code": true,
+            "reward": 1.0,
+            "error_type": "none",
+            "failing_layer": null,
+            "error_count": 0,
+            "recurrent_error_count": 0,
+            "error_category_histogram": {},
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": null,
+            "first_error_component": null,
+            "first_error_pin": null
+        }
+    ],
+    "rex_metrics": [
+        {
+            "step": 0,
+            "selected": "initial",
+            "reward": 0.5,
+            "done": false,
+            "n_arms": 2
+        },
+        {
+            "step": 1,
+            "selected": "initial",
+            "reward": 1.0,
+            "done": true,
+            "n_arms": 3
+        }
+    ],
+    "attempt_rewards": [
+        0.5,
+        0.5,
+        1.0
+    ],
+    "attempts": 3,
+    "verification_reward": 1.0,
+    "timestamp": "2026-12-07T00:15:10"
+}

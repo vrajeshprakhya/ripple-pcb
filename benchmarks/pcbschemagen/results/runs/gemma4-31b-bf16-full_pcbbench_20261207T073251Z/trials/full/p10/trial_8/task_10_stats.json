@@ -1,0 +1,196 @@
+{
+    "task_id": 10,
+    "task_level": "Medium",
+    "task_category": "PowerStage",
+    "model": "gemma4-31b-bf16-full",
+    "model_provider": "local_vllm",
+    "model_endpoint": "http://127.0.0.1:18080/v1",
+    "scheduler": "rex",
+    "context_mode": "uca",
+    "feedback_mode": "full",
+    "verification_mode": "v2",
+    "max_steps": 3,
+    "rex_smoothing": 1.0,
+    "rex_constant": 5.0,
+    "trial_seed": 80010,
+    "timestamp_start": "2026-12-06T23:48:51",
+    "timestamp_end": "2026-12-06T23:50:23",
+    "total_duration_seconds": 92.86,
+    "status": "FAIL",
+    "best_reward": 0.3,
+    "first_pass_attempt": null,
+    "attempts_count": 4,
+    "total_steps": 3,
+    "stage1_tokens": 3055,
+    "total_prompt_tokens": 18495,
+    "total_completion_tokens": 4227,
+    "t_llm_request": 63.2385,
+    "verification_v2_final": {
+        "passed": false,
+        "reward": 0.3,
+        "layer_error_counts": {
+            "layer1_electrical": 0,
+            "layer1b_role_matching": 0,
+            "layer2_subcat_templates": 0,
+            "layer3_topology_sigs": 0,
+            "layer4_power_invariants": 0,
+            "layer5_structural_kcl": 0
+        },
+        "detected_topologies": [],
+        "failing_layer": "erc_subprocess"
+    },
+    "attempts_detail": [
+        {
+            "attempt_idx": 1,
+            "arm_index": 0,
+            "parent_arm": null,
+            "temperature": 0.5,
+            "prompt_tokens": 1995,
+            "completion_tokens": 1059,
+            "latency_s": 17.275,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: Unconnected pin: PASSIVE pin 1/1 of C_film/C1.\nERC WARNING: Unconnected pin: PASSIVE pin 1/G of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 10/D of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 11/D of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 12/D of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/2 of C_film/C1.\nERC WARNING: Unconnected pin: PASSIVE pin 3/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 4/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 5/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 6/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 7/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 8/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 9/S of IMT65R033M2H/Q1.",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 2,
+            "arm_index": 1,
+            "parent_arm": 0,
+            "temperature": 0.5,
+            "prompt_tokens": 3513,
+            "completion_tokens": 994,
+            "latency_s": 16.361,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: Unconnected pin: PASSIVE pin 1/1 of C_film/C1.\nERC WARNING: Unconnected pin: PASSIVE pin 1/G of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 10/D of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 11/D of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 12/D of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/2 of C_film/C1.\nERC WARNING: Unconnected pin: PASSIVE pin 3/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 4/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 5/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 6/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 7/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 8/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 9/S of IMT65R033M2H/Q1.",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 3,
+            "arm_index": 2,
+            "parent_arm": 1,
+            "temperature": 0.5,
+            "prompt_tokens": 4966,
+            "completion_tokens": 1056,
+            "latency_s": 14.002,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: Unconnected pin: PASSIVE pin 1/1 of C_film/C1.\nERC WARNING: Unconnected pin: PASSIVE pin 1/G of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 10/D of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 11/D of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 12/D of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/2 of C_film/C1.\nERC WARNING: Unconnected pin: PASSIVE pin 3/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 4/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 5/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 6/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 7/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 8/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 9/S of IMT65R033M2H/Q1.",
+            "first_error_component": null,
+            "first_error_pin": null
+        },
+        {
+            "attempt_idx": 4,
+            "arm_index": 3,
+            "parent_arm": 1,
+            "temperature": 0.5,
+            "prompt_tokens": 4966,
+            "completion_tokens": 1118,
+            "latency_s": 15.601,
+            "has_code": true,
+            "reward": 0.3,
+            "error_type": "erc",
+            "failing_layer": "erc_subprocess",
+            "error_count": 1,
+            "recurrent_error_count": 1,
+            "error_category_histogram": {
+                "runtime_error": 1
+            },
+            "layer_error_counts": {
+                "layer1_electrical": 0,
+                "layer1b_role_matching": 0,
+                "layer2_subcat_templates": 0,
+                "layer3_topology_sigs": 0,
+                "layer4_power_invariants": 0,
+                "layer5_structural_kcl": 0
+            },
+            "detected_topologies": [],
+            "first_error_message": "ERC Check Failed:\nERC WARNING: Unconnected pin: PASSIVE pin 1/1 of C_film/C1.\nERC WARNING: Unconnected pin: PASSIVE pin 1/G of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 10/D of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 11/D of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 12/D of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 2/2 of C_film/C1.\nERC WARNING: Unconnected pin: PASSIVE pin 3/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 4/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 5/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 6/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 7/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 8/S of IMT65R033M2H/Q1.\nERC WARNING: Unconnected pin: PASSIVE pin 9/S of IMT65R033M2H/Q1.",
+            "first_error_component": null,
+            "first_error_pin": null
+        }
+    ],
+    "rex_metrics": [
+        {
+            "step": 0,
+            "selected": "initial",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 2
+        },
+        {
+            "step": 1,
+            "selected": "attempt_2",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 3
+        },
+        {
+            "step": 2,
+            "selected": "attempt_2",
+            "reward": 0.3,
+            "done": false,
+            "n_arms": 4
+        }
+    ],
+    "attempt_rewards": [
+        0.3,
+        0.3,
+        0.3,
+        0.3
+    ],
+    "attempts": 4,
+    "verification_reward": 0.3,
+    "timestamp": "2026-12-06T23:50:23"
+}

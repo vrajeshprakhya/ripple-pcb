@@ -1,0 +1,87 @@
+{
+  "label": "ripple65b-bf16-frozen",
+  "suite": "pcbbench",
+  "upstream_model": "ripple-base",
+  "pcbschemagen_commit": "a4bf0b6925479c9ebe3b6e334315e7fc5dc38809",
+  "temperature": "runner default (0.5)",
+  "summary_csv": "~/ripple-pcb/benchmarks/pcbschemagen/.work/runs/ripple65b-bf16-frozen_pcbbench_20261215T004519Z/ws/task/feedback_runs/ripple65b-bf16-frozen_auto_20261215_004519/summary.csv",
+  "runs": [
+    "~/ripple-pcb/benchmarks/pcbschemagen/.work/runs/ripple65b-bf16-frozen_pcbbench_20261215T004519Z"
+  ],
+  "tiers": {
+    "Easy": {
+      "tasks": 4,
+      "trials": 60,
+      "pass@1": 60.0,
+      "pass@1_ci95": [
+        40.0,
+        86.66666666666667
+      ],
+      "pass@5": 97.38594738594738,
+      "pass@5_ci95": [
+        93.65634365634365,
+        99.90009990009989
+      ]
+    },
+    "All": {
+      "tasks": 4,
+      "trials": 60,
+      "pass@1": 60.0,
+      "pass@1_ci95": [
+        40.0,
+        86.66666666666667
+      ],
+      "pass@5": 97.38594738594738,
+      "pass@5_ci95": [
+        93.65634365634365,
+        99.90009990009989
+      ]
+    }
+  },
+  "trial_status": {
+    "PASS": 36,
+    "FAIL": 24
+  },
+  "relay": {
+    "calls": 231,
+    "ok": 231,
+    "failed": 0,
+    "retried": 0,
+    "cost_usd": 0,
+    "uncosted_calls": 231,
+    "providers": {
+      "null": 231
+    },
+    "finish_length": 154,
+    "empty_content": 148,
+    "prompt_tokens": 1834386,
+    "completion_tokens": 1409456
+  },
+  "infra_clean": false,
+  "problems": [
+    "58 of 62 tasks have fewer than 15 finished trials (run.py --resume ~/ripple-pcb/benchmarks/pcbschemagen/.work/runs/ripple65b-bf16-frozen_pcbbench_20261215T004519Z to finish them): [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 49, 50, 51, 52, 54, 55, 56, 57, 58, 59, 60, 61, 62, 64, 65]",
+    "154 answers hit max_tokens (benchmark sets 8192)"
+  ],
+  "per_task": {
+    "1": {
+      "n": 15,
+      "c": 15,
+      "tier": "Easy"
+    },
+    "2": {
+      "n": 15,
+      "c": 9,
+      "tier": "Easy"
+    },
+    "3": {
+      "n": 15,
+      "c": 7,
+      "tier": "Easy"
+    },
+    "4": {
+      "n": 15,
+      "c": 5,
+      "tier": "Easy"
+    }
+  }
+}

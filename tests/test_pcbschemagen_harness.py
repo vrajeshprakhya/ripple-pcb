@@ -180,6 +180,172 @@ class TestRelay(unittest.TestCase):
         self.assertEqual(_Upstream.seen, [])
 
 
+class TestDeadEndpointAbort(unittest.TestCase):
+    """A dead endpoint stops the run (relay abort file -> run.py) instead of being scored."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.log = os.path.join(self.tmp, "calls.jsonl")
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+
+    def relay(self, **kw):
+        return proxy.Relay(base_url="http://127.0.0.1:9/v1", key="k", model="m", openrouter=False,
+                           providers=None, log_path=self.log, budget_usd=0, **kw)
+
+    def test_consecutive_failures_trip_and_success_resets(self):
+        r = self.relay(abort_consecutive=3, abort_window=0)
+        for failed in (True, True, False, True, True):
+            r.note_outcome(failed, "HTTP 404: workspace disabled")
+        self.assertEqual(r.aborted, "")
+        r.note_outcome(True, "HTTP 404: workspace disabled")
+        self.assertIn("3 consecutive failed calls", r.aborted)
+        self.assertIn("workspace disabled", json.loads(open(self.log + ".abort").read())["reason"])
+
+    def test_failure_rate_over_window_trips(self):
+        r = self.relay(abort_consecutive=0, abort_window=10, abort_rate=0.5)
+        for i in range(10):
+            r.note_outcome(i % 2 == 0)  # exactly 50%: not above the rate
+        self.assertEqual(r.aborted, "")
+        r.note_outcome(True)  # the oldest (failed) call leaves the window: still 5 of 10
+        self.assertEqual(r.aborted, "")
+        r.note_outcome(True)  # now 6 of 10 failed
+        self.assertIn("6 of the last 10 calls failed", r.aborted)
+
+    def test_aborted_relay_refuses_without_forwarding(self):
+        up = HTTPServer(("127.0.0.1", 0), _Upstream)
+        threading.Thread(target=up.serve_forever, daemon=True).start()
+        self.addCleanup(up.shutdown)
+        _Upstream.seen, _Upstream.fail_first = [], 100
+        r = proxy.Relay(base_url=f"http://127.0.0.1:{up.server_port}/v1", key="k", model="m",
+                        openrouter=False, providers=None, log_path=self.log, budget_usd=0, retries=1,
+                        abort_consecutive=2, abort_window=0)
+        sock = os.path.join(self.tmp, "r.sock")
+        srv = proxy.UnixHTTPServer(sock, proxy.make_handler(r))
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.shutdown)
+        sleep, proxy.time.sleep = proxy.time.sleep, (lambda s: None)
+        self.addCleanup(setattr, proxy.time, "sleep", sleep)
+        body = {"model": "x", "messages": [{"role": "user", "content": "hi"}]}
+        self.assertEqual(_unix_post(sock, "/v1/chat/completions", body)[0], 503)
+        self.assertEqual(_unix_post(sock, "/v1/chat/completions", body)[0], 503)
+        self.assertTrue(os.path.exists(self.log + ".abort"))
+        n = len(_Upstream.seen)
+        self.assertEqual(_unix_post(sock, "/v1/chat/completions", body)[0], 503)
+        self.assertEqual(len(_Upstream.seen), n)  # refused at the relay, never forwarded
+        self.assertIn("relay aborted", open(self.log).read().splitlines()[-1])
+
+    def test_run_watched_stops_the_runner_on_abort(self):
+        abort = pathlib.Path(self.tmp) / "calls.jsonl.abort"
+        threading.Timer(0.5, lambda: abort.write_text(json.dumps({"reason": "8 consecutive failed calls"}))).start()
+        t0 = time.time()
+        rc, reason = run.run_watched([sys.executable, "-c", "import time; time.sleep(60)"],
+                                     pathlib.Path(self.tmp) / "runner.log", abort, 120, poll_s=0.1)
+        self.assertLess(time.time() - t0, 20)
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(reason, "8 consecutive failed calls")
+
+    def test_run_watched_healthy_run(self):
+        rc, reason = run.run_watched([sys.executable, "-c", "print('ok')"], pathlib.Path(self.tmp) / "runner.log",
+                                     pathlib.Path(self.tmp) / "none.abort", 60, poll_s=0.1)
+        self.assertEqual((rc, reason), (0, ""))
+
+    def test_run_watched_aborts_on_api_error_burst(self):
+        logs = pathlib.Path(self.tmp) / "fb" / "run" / "full" / "p1" / "trial_1"
+        logs.mkdir(parents=True)
+        (logs / "run.log").write_text("ok\n")
+
+        def burst():
+            (logs / "run.log").write_text("API Error: Request timed out.\n" * 9)
+        threading.Timer(0.5, burst).start()
+        t0 = time.time()
+        rc, reason = run.run_watched([sys.executable, "-c", "import time; time.sleep(60)"],
+                                     pathlib.Path(self.tmp) / "runner.log", pathlib.Path(self.tmp) / "none.abort",
+                                     120, poll_s=0.1, trial_logs=str(pathlib.Path(self.tmp) / "fb/*/*/p*/trial_*/run.log"),
+                                     error_burst=8, scan_every_s=0.2)
+        self.assertLess(time.time() - t0, 20)
+        self.assertIn("9 'API Error' lines", reason)
+
+    def test_bridge_failure_writes_abort_file_and_stops_command(self):
+        import sandbox_entry
+        abort = pathlib.Path(self.tmp) / "bridge.abort"
+
+        def broken(*a):
+            raise RuntimeError("can't start new thread")
+        real, sandbox_entry._accept = sandbox_entry._accept, broken
+        self.addCleanup(setattr, sandbox_entry, "_accept", real)
+        lst = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        lst.bind(("127.0.0.1", 0))
+        lst.listen(8)
+        p = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+        t = threading.Thread(target=sandbox_entry._serve, args=(lst, "/nonexistent.sock", str(abort), [p]))
+        t.start()
+        socket.create_connection(lst.getsockname(), timeout=5).close()
+        t.join(timeout=10)
+        self.assertIsNotNone(p.wait(timeout=10))
+        self.assertIn("can't start new thread", json.loads(abort.read_text())["reason"])
+
+    def test_bridge_carries_many_connections_and_closes_them(self):
+        import sandbox_entry
+        path = os.path.join(self.tmp, "up.sock")
+        up = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        up.bind(path)
+        up.listen(256)
+
+        def echo():
+            while True:
+                try:
+                    c, _ = up.accept()
+                except OSError:
+                    return
+                def one(c=c):
+                    data = b""
+                    while not data.endswith(b"\n"):
+                        data += c.recv(65536)
+                    time.sleep(0.2)
+                    c.sendall(b"pong:" + data)
+                    c.close()
+                threading.Thread(target=one, daemon=True).start()
+        threading.Thread(target=echo, daemon=True).start()
+        self.addCleanup(up.close)
+        lst = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        lst.bind(("127.0.0.1", 0))
+        lst.listen(256)
+        port = lst.getsockname()[1]
+        threading.Thread(target=sandbox_entry._serve, args=(lst, path, None, []), daemon=True).start()
+        fds_before = len(os.listdir("/dev/fd"))
+        big = b"x" * 300000 + b"\n"   # larger than one recv, so buffering is exercised
+        results = []
+
+        def client(i):
+            c = socket.create_connection(("127.0.0.1", port), timeout=20)
+            c.sendall(big if i % 10 == 0 else b"req%d\n" % i)
+            c.shutdown(socket.SHUT_WR)
+            data = b""
+            while True:
+                chunk = c.recv(65536)
+                if not chunk:
+                    break
+                data += chunk
+            c.close()
+            results.append(data == b"pong:" + (big if i % 10 == 0 else b"req%d\n" % i))
+        ts = [threading.Thread(target=client, args=(i,)) for i in range(100)]
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join(timeout=30)
+        self.assertEqual((len(results), all(results)), (100, True))
+        time.sleep(0.5)
+        self.assertLessEqual(len(os.listdir("/dev/fd")), fds_before + 2)  # bridged sockets were closed
+        self.assertEqual(threading.active_count() < 50, True)  # no thread per connection left behind
+
+    def test_summarize_refuses_aborted_run(self):
+        d = pathlib.Path(self.tmp) / "run"
+        d.mkdir()
+        (d / "meta.json").write_text(json.dumps({"aborted": "8 consecutive failed calls"}))
+        self.assertEqual(summarize.main([str(d)]), 3)
+        self.assertFalse((d / "scores.json").exists())
+
+
 WORK = HARNESS / ".work"
 
 
