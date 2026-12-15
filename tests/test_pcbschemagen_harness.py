@@ -249,6 +249,95 @@ class TestDeadEndpointAbort(unittest.TestCase):
                                      pathlib.Path(self.tmp) / "none.abort", 60, poll_s=0.1)
         self.assertEqual((rc, reason), (0, ""))
 
+    def test_run_watched_aborts_on_api_error_burst(self):
+        logs = pathlib.Path(self.tmp) / "fb" / "run" / "full" / "p1" / "trial_1"
+        logs.mkdir(parents=True)
+        (logs / "run.log").write_text("ok\n")
+
+        def burst():
+            (logs / "run.log").write_text("API Error: Request timed out.\n" * 9)
+        threading.Timer(0.5, burst).start()
+        t0 = time.time()
+        rc, reason = run.run_watched([sys.executable, "-c", "import time; time.sleep(60)"],
+                                     pathlib.Path(self.tmp) / "runner.log", pathlib.Path(self.tmp) / "none.abort",
+                                     120, poll_s=0.1, trial_logs=str(pathlib.Path(self.tmp) / "fb/*/*/p*/trial_*/run.log"),
+                                     error_burst=8, scan_every_s=0.2)
+        self.assertLess(time.time() - t0, 20)
+        self.assertIn("9 'API Error' lines", reason)
+
+    def test_bridge_failure_writes_abort_file_and_stops_command(self):
+        import sandbox_entry
+        abort = pathlib.Path(self.tmp) / "bridge.abort"
+
+        def broken(*a):
+            raise RuntimeError("can't start new thread")
+        real, sandbox_entry._accept = sandbox_entry._accept, broken
+        self.addCleanup(setattr, sandbox_entry, "_accept", real)
+        lst = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        lst.bind(("127.0.0.1", 0))
+        lst.listen(8)
+        p = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+        t = threading.Thread(target=sandbox_entry._serve, args=(lst, "/nonexistent.sock", str(abort), [p]))
+        t.start()
+        socket.create_connection(lst.getsockname(), timeout=5).close()
+        t.join(timeout=10)
+        self.assertIsNotNone(p.wait(timeout=10))
+        self.assertIn("can't start new thread", json.loads(abort.read_text())["reason"])
+
+    def test_bridge_carries_many_connections_and_closes_them(self):
+        import sandbox_entry
+        path = os.path.join(self.tmp, "up.sock")
+        up = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        up.bind(path)
+        up.listen(256)
+
+        def echo():
+            while True:
+                try:
+                    c, _ = up.accept()
+                except OSError:
+                    return
+                def one(c=c):
+                    data = b""
+                    while not data.endswith(b"\n"):
+                        data += c.recv(65536)
+                    time.sleep(0.2)
+                    c.sendall(b"pong:" + data)
+                    c.close()
+                threading.Thread(target=one, daemon=True).start()
+        threading.Thread(target=echo, daemon=True).start()
+        self.addCleanup(up.close)
+        lst = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        lst.bind(("127.0.0.1", 0))
+        lst.listen(256)
+        port = lst.getsockname()[1]
+        threading.Thread(target=sandbox_entry._serve, args=(lst, path, None, []), daemon=True).start()
+        fds_before = len(os.listdir("/dev/fd"))
+        big = b"x" * 300000 + b"\n"   # larger than one recv, so buffering is exercised
+        results = []
+
+        def client(i):
+            c = socket.create_connection(("127.0.0.1", port), timeout=20)
+            c.sendall(big if i % 10 == 0 else b"req%d\n" % i)
+            c.shutdown(socket.SHUT_WR)
+            data = b""
+            while True:
+                chunk = c.recv(65536)
+                if not chunk:
+                    break
+                data += chunk
+            c.close()
+            results.append(data == b"pong:" + (big if i % 10 == 0 else b"req%d\n" % i))
+        ts = [threading.Thread(target=client, args=(i,)) for i in range(100)]
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join(timeout=30)
+        self.assertEqual((len(results), all(results)), (100, True))
+        time.sleep(0.5)
+        self.assertLessEqual(len(os.listdir("/dev/fd")), fds_before + 2)  # bridged sockets were closed
+        self.assertEqual(threading.active_count() < 50, True)  # no thread per connection left behind
+
     def test_summarize_refuses_aborted_run(self):
         d = pathlib.Path(self.tmp) / "run"
         d.mkdir()

@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import glob
 import hashlib
 import json
 import os
@@ -99,15 +100,40 @@ def bwrap_cmd(*, run_dir: pathlib.Path, venv: pathlib.Path, harness: pathlib.Pat
     return cmd + inner
 
 
+def api_errors(trial_logs: str) -> int:
+    """'API Error' lines the runner has written across all trial logs so far."""
+    n = 0
+    for f in glob.glob(trial_logs):
+        try:
+            n += pathlib.Path(f).read_text(errors="replace").count("API Error")
+        except OSError:
+            pass
+    return n
+
+
 def run_watched(cmd: list[str], log_path: pathlib.Path, abort_file: pathlib.Path, timeout_s: float,
-                poll_s: float = 5.0) -> tuple[int, str]:
-    """Run the sandbox; stop it early if the relay writes its abort file. Returns (exit code, abort reason)."""
+                poll_s: float = 5.0, trial_logs: str | None = None, error_burst: int = 8,
+                burst_window_s: float = 600.0, scan_every_s: float = 30.0) -> tuple[int, str]:
+    """Run the sandbox; stop it early if the relay or the sandbox bridge writes the abort file, or if
+    the trial logs gain `error_burst` 'API Error' lines within `burst_window_s` -- a failure the relay
+    never sees (the request did not reach it) still stops the run. Returns (exit code, abort reason)."""
     with open(log_path, "w") as log:
         p = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
         deadline = time.time() + timeout_s
         reason = ""
+        seen: list[tuple[float, int]] = []  # (time, cumulative API Error count)
+        next_scan = time.time() + scan_every_s
         while p.poll() is None:
-            if abort_file.exists():
+            if trial_logs and error_burst > 0 and time.time() >= next_scan:
+                now, n = time.time(), api_errors(trial_logs)
+                seen = [(t, c) for t, c in seen if now - t <= burst_window_s] + [(now, n)]
+                if n - seen[0][1] >= error_burst:
+                    reason = (f"{n - seen[0][1]} 'API Error' lines in the trial logs within "
+                              f"{now - seen[0][0]:.0f}s: calls are failing before or after the relay")
+                next_scan = now + scan_every_s
+            if reason:
+                pass
+            elif abort_file.exists():
                 try:
                     reason = json.loads(abort_file.read_text()).get("reason") or "relay aborted"
                 except (OSError, ValueError):
@@ -171,6 +197,8 @@ def main(argv=None) -> int:
     ap.add_argument("--abort-consecutive", type=int, default=8,
                     help="relay aborts the run after this many failed calls in a row (0 = never)")
     ap.add_argument("--abort-window", type=int, default=50)
+    ap.add_argument("--abort-api-errors", type=int, default=8,
+                    help="abort when the trial logs gain this many 'API Error' lines within 10 min (0 = never)")
     ap.add_argument("--abort-rate", type=float, default=0.5,
                     help="relay aborts when more than this share of the last --abort-window calls failed")
     ap.add_argument("--resume", type=pathlib.Path,
@@ -238,14 +266,16 @@ def main(argv=None) -> int:
         if "relay ready" not in ready:
             sys.exit(f"relay failed to start: {ready!r}")
 
+        abort_file = pathlib.Path(str(relay_log) + ".abort")
         inner = [str(venv / "bin" / "python"), "-I", str(HERE / "sandbox_entry.py"), "--socket", str(sock),
-                 "--port", str(PORT), "--", str(venv / "bin" / "python"), "run_feedback_trials.py", *runner_args]
+                 "--port", str(PORT), "--abort-file", str(abort_file), "--", str(venv / "bin" / "python"), "run_feedback_trials.py", *runner_args]
         cmd = bwrap_cmd(run_dir=run_dir, venv=venv, harness=HERE, sock_dir=sock_dir,
                         cpu_s=a.cpu_seconds, mem_gb=a.mem_gb, inner=inner)
         print(f"run dir: {run_dir}", flush=True)
         t0 = time.time()
-        rc, aborted = run_watched(cmd, run_dir / "runner.log", pathlib.Path(str(relay_log) + ".abort"),
-                                  a.timeout_hours * 3600)
+        rc, aborted = run_watched(cmd, run_dir / "runner.log", abort_file, a.timeout_hours * 3600,
+                                  trial_logs=str(task_dir / "feedback_runs" / "*" / "*" / "p*" / "trial_*" / "run.log"),
+                                  error_burst=a.abort_api_errors)
         print(f"runner exit {rc} after {time.time() - t0:.0f}s", flush=True)
     finally:
         relay.terminate()
