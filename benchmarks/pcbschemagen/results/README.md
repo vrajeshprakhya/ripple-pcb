@@ -35,7 +35,7 @@ the designs models generated.
 | `ripple65b-bf16-frozen_pcbbench_20261215T004519Z` | Ripple 65B | 60 | **yes, part 1 of 2** (tasks 1–4) | The runner could not start 64 threads under the 4 GB per-process limit; only tasks 1–4 were queued, and they completed normally |
 | `ripple65b-bf16-frozen_pcbbench_20261215T010759Z` | Ripple 65B | 8 | no: aborted | Resume of the run above; Modal disabled the workspace again at 01:12:03Z (spend limit), and the relay aborted after 8 consecutive HTTP 404s |
 | `ripple65b-bf16-frozen_pcbbench_20261215T013529Z` | Ripple 65B | 0 | no: killed | Resume killed after 3 minutes by a false trip of the operator's cost guard (its projection mixed in earlier launches' cost). Not marked aborted in `meta.json`; no trials finished |
-| `ripple65b-bf16-frozen_pcbbench_20261215T013840Z` | Ripple 65B | 870 | **yes: final Ripple score** (merges with `…T004519Z`) | Tasks 5–65, 64 parallel trials, `--mem-gb 8`. 3,351 calls, none failed |
+| `ripple65b-bf16-frozen_pcbbench_20261215T013840Z` | Ripple 65B | 870 | **yes: final Ripple score** (merges with `…T004519Z`) | Tasks 5–65, 64 parallel trials, `--mem-gb 8`. 3,120 calls in this launch (3,351 with tasks 1–4), none failed |
 
 ## Final scores (n = 15 trials per task, 62 tasks)
 
